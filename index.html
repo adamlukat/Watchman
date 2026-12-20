@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watchman by Megasis Network · Road-safety intelligence for Nigerian transport</title>
+<meta name="description" content="Watchman maps reported bandit attacks, kidnappings, illegal checkpoints and road obstructions on Nigerian highways. A live risk dashboard and API for fleets, platforms and insurers, and a free app for every traveller.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>html{scroll-behavior:smooth}section{scroll-margin-top:80px}@media (max-width:720px){.secnav{display:none!important}}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Michroma&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0F12}
+a{color:#35C6CE}a:hover{color:#7FD3EA}
+.eb{font-family:Michroma,'Arial Black',sans-serif;font-size:11px;line-height:16px;letter-spacing:.18em;text-transform:uppercase;color:#35C6CE;margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.card{background:#121A1F;border:1px solid #22303A;border-radius:18px;padding:28px;box-sizing:border-box}
+.h2{font-size:clamp(30px,4vw,44px);line-height:1.08;font-weight:600;letter-spacing:-.02em;margin:0;color:#E9F1F2}
+.mut{color:#93A3AB}
+:focus-visible{outline:2px solid #35C6CE;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+@keyframes pulse{from{transform:scale(.6);opacity:.9}to{transform:scale(2.4);opacity:0}}
+</style>
+</head>
+<body>
+<div style="font-family:Manrope,'Helvetica Neue',Arial,sans-serif;color:#E9F1F2;background:#0A0F12;min-height:100vh">
+
+<header style="position:sticky;top:0;z-index:10;background:rgba(10,15,18,.92);border-bottom:1px solid #22303A;backdrop-filter:blur(8px)">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px">
+<a href="#top" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#E9F1F2" aria-label="Watchman home">
+<svg width="40" height="22" viewBox="0 0 40 22" aria-hidden="true"><circle cx="10" cy="11" r="7.5" fill="none" stroke="#35C6CE" stroke-width="5"></circle><circle cx="30" cy="11" r="7.5" fill="none" stroke="#35C6CE" stroke-width="5"></circle><rect x="16" y="8" width="8" height="6" rx="2" fill="#35C6CE"></rect></svg>
+<span style="font-family:Michroma,sans-serif;font-size:17px;letter-spacing:.13em">WATCHMAN</span>
+</a>
+<nav class="secnav" aria-label="Sections" style="display:flex;flex-wrap:wrap;gap:4px">
+<a href="#customers" style="color:#E9F1F2;text-decoration:none;font-size:14px;font-weight:700;padding:10px 12px">Who it's for</a>
+<a href="#live" style="color:#35C6CE;text-decoration:none;font-size:14px;font-weight:700;padding:10px 12px">Live</a>
+<a href="#watching" style="color:#93A3AB;text-decoration:none;font-size:14px;font-weight:600;padding:10px 12px">Watching</a>
+<a href="#verifying" style="color:#93A3AB;text-decoration:none;font-size:14px;font-weight:600;padding:10px 12px">How it works</a>
+<a href="#app" style="color:#93A3AB;text-decoration:none;font-size:14px;font-weight:600;padding:10px 12px">The app</a>
+<a href="#safety" style="color:#93A3AB;text-decoration:none;font-size:14px;font-weight:600;padding:10px 12px">Safety</a>
+</nav>
+<a href="#start" style="background:#35C6CE;color:#061316;text-decoration:none;font-weight:800;font-size:14px;padding:12px 18px;border-radius:10px">Join the pilot</a>
+</div>
+</header>
+
+<section id="top" style="position:relative;overflow:hidden;background:radial-gradient(ellipse 60% 70% at 78% 40%,#0D3A40 0%,#0A0F12 70%)">
+<div aria-hidden="true" style="position:absolute;left:-10%;top:58%;width:70%;height:180px;background:#1A2228;transform:rotate(-20deg);opacity:.55"></div>
+<div class="wrap" style="position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:56px;padding-top:96px;padding-bottom:112px">
+<div style="flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:28px">
+<p class="eb">Road-safety intelligence for Nigerian transport</p>
+<h1 style="margin:0;font-size:clamp(46px,7vw,84px);line-height:.98;font-weight:600;letter-spacing:-.03em">Eyes on the<br>road ahead.</h1>
+<p style="margin:0;font-size:19px;line-height:30px;color:#93A3AB;max-width:520px">Watchman maps reported bandit attacks, kidnappings, illegal checkpoints and road obstructions on Nigerian highways, so travellers and fleets can decide before they go: delay, reroute or travel in convoy.</p>
+<div style="display:flex;flex-direction:column;gap:10px;border-left:0;max-width:540px">
+<div style="display:flex;gap:12px;align-items:baseline"><span style="font-family:Michroma,sans-serif;font-size:11px;letter-spacing:.12em;color:#35C6CE;min-width:124px;flex:none">FOR FLEETS</span><span style="font-size:16px;line-height:24px">A live risk dashboard, driver alerts and SOS for bus, haulage and logistics operators.</span></div>
+<div style="display:flex;gap:12px;align-items:baseline"><span style="font-family:Michroma,sans-serif;font-size:11px;letter-spacing:.12em;color:#35C6CE;min-width:124px;flex:none">FOR PLATFORMS</span><span style="font-size:16px;line-height:24px">A route-risk API and data for insurers, ride-hailing and logistics platforms.</span></div>
+<div style="display:flex;gap:12px;align-items:baseline"><span style="font-family:Michroma,sans-serif;font-size:11px;letter-spacing:.12em;color:#35C6CE;min-width:124px;flex:none">FOR TRAVELLERS</span><span style="font-size:16px;line-height:24px">A free app: live map, route risk, alerts and SOS.</span></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a href="#start" style="background:#35C6CE;color:#061316;text-decoration:none;font-weight:800;font-size:16px;padding:16px 24px;border-radius:10px">Get early access</a>
+<a href="#customers" style="border:1px solid #22303A;color:#E9F1F2;text-decoration:none;font-weight:700;font-size:16px;padding:15px 24px;border-radius:10px;background:#121A1F">See what you get</a>
+</div>
+<p style="margin:0;font-size:13px;line-height:20px;color:#93A3AB;max-width:480px">Watchman reduces exposure to known, reported risk. It does not guarantee safety. A road with no reports is a road with no reports, not a safe road.</p>
+</div>
+
+<figure style="flex:0 1 380px;margin:0;display:flex;flex-direction:column;align-items:center;gap:14px">
+<div style="position:relative;width:340px;height:640px;border-radius:44px;background:#0E1519;border:10px solid #1A2228;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.55)">
+<svg width="320" height="620" viewBox="0 0 320 620" aria-hidden="true" style="position:absolute;inset:0">
+<path d="M-10 520 C80 470 120 380 170 300 S260 150 340 90" stroke="#22303A" stroke-width="14" fill="none"></path>
+<path d="M-10 200 L340 330" stroke="#22303A" stroke-width="8" fill="none"></path>
+<path d="M60 640 L140 -10" stroke="#22303A" stroke-width="6" fill="none"></path>
+<path d="M40 560 C100 500 130 420 170 300" stroke="#35C6CE" stroke-width="6" fill="none" stroke-linecap="round"></path>
+<path d="M170 300 C200 250 225 215 250 180" stroke="#FF9A4D" stroke-width="6" fill="none" stroke-linecap="round"></path>
+<path d="M250 180 C275 145 300 115 330 95" stroke="#FF6B6B" stroke-width="6" fill="none" stroke-linecap="round"></path>
+</svg>
+<div style="position:absolute;left:16px;right:16px;top:20px;background:#121A1F;border-radius:18px;padding:12px 14px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:#93A3AB">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#93A3AB" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>Abuja to Kaduna
+</div>
+<div style="position:absolute;left:218px;top:130px;width:34px;height:34px;border-radius:50%;background:#FF6B6B;border:3px solid #0A0F12;display:flex;align-items:center;justify-content:center"><span style="position:absolute;inset:-3px;border-radius:50%;border:2px solid #FF6B6B;animation:pulse 2.4s ease-out infinite"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#061316" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 7v6M12 17h.01"></path></svg></div>
+<div style="position:absolute;left:190px;top:222px;width:30px;height:30px;border-radius:50%;background:#FF9A4D;border:3px solid #0A0F12;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#061316" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M7 8v8M17 8v8"></path></svg></div>
+<div style="position:absolute;left:66px;top:296px;width:36px;height:36px;border-radius:50%;border:2px dashed #9DB0FF;display:flex;align-items:center;justify-content:center"><span style="width:24px;height:24px;border-radius:50%;background:#9DB0FF;opacity:.6"></span></div>
+<div style="position:absolute;left:28px;top:542px;width:20px;height:20px;border-radius:50%;background:#35C6CE;border:4px solid #0D3A40"></div>
+<div style="position:absolute;left:12px;right:12px;bottom:12px;background:#121A1F;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:16px;font-weight:800">Route risk</span><span style="background:#3A1517;color:#FF6B6B;font-size:12px;font-weight:800;padding:4px 8px;border-radius:4px">HIGH</span></div>
+<p style="margin:0;font-size:13px;line-height:18px;color:#E9F1F2">Kidnapping reported near Katari, 40 min ago. Likely · 3 confirmed.</p>
+<p style="margin:0;font-size:11px;line-height:15px;color:#93A3AB;background:#0D3A40;border-radius:8px;padding:8px">Based only on reported incidents. No reports does not mean safe. Call 112 in an emergency.</p>
+</div>
+</div>
+<figcaption style="font-size:13px;color:#93A3AB;text-align:center;max-width:320px">Illustrative screen. Route segments take the colour of the most serious report nearby.</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="customers" style="background:#121A1F;border-top:1px solid #22303A;position:relative;overflow:hidden">
+<div aria-hidden="true" style="position:absolute;right:-12%;top:8%;width:60%;height:200px;background:#0D3A40;transform:rotate(-20deg);opacity:.45"></div>
+<div class="wrap" style="position:relative;padding-top:96px;padding-bottom:96px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:820px"><p class="eb">Who Watchman is for</p>
+<h2 class="h2">Built for the businesses that move people and goods across Nigeria. Free for everyone who travels.</h2>
+<p style="margin:0;font-size:17px;line-height:27px" class="mut">Fleets, platforms and insurers pay for the intelligence. Travellers use the app free, because every traveller is also a sensor who makes the map better for everyone.</p></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:stretch">
+<article style="background:#0A0F12;border:2px solid #35C6CE;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:16px;box-sizing:border-box">
+<span style="align-self:flex-start;background:#35C6CE;color:#061316;font-size:12px;font-weight:800;padding:4px 8px;border-radius:4px">Our main customer</span>
+<p class="eb" style="color:#93A3AB">Fleets and transport operators</p>
+<h3 style="margin:0;font-size:24px;line-height:30px">Fleet dashboard</h3>
+<p style="margin:0;font-size:14px;line-height:21px" class="mut"><b style="color:#E9F1F2">Who:</b> intercity bus companies, haulage and FMCG distribution fleets, logistics firms, NGO and humanitarian convoys.</p>
+<p style="margin:0;font-size:14px;line-height:21px" class="mut"><b style="color:#E9F1F2">Your problem:</b> you send drivers, passengers and goods down roads you cannot see, and every attack costs lives, cargo and trust.</p>
+<div style="border-top:1px solid #22303A;padding-top:16px;display:flex;flex-direction:column;gap:10px"><p style="margin:0;font-size:13px;font-weight:800;color:#E9F1F2">What you get</p><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px"><li style="display:flex;gap:10px;font-size:15px;line-height:22px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#35C6CE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M5 12l5 5 9-10"></path></svg><span>Your vehicles on a live map against reported incidents</span></li><li style="display:flex;gap:10px;font-size:15px;line-height:22px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#35C6CE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M5 12l5 5 9-10"></path></svg><span>Proximity alerts pushed to drivers on the route ahead</span></li><li style="display:flex;gap:10px;font-size:15px;line-height:22px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#35C6CE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M5 12l5 5 9-10"></path></svg><span>Route-risk scores, approved departure windows and convoy planning</span></li><li style="display:flex;gap:10px;font-size:15px;line-height:22px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#35C6CE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M5 12l5 5 9-10"></path></svg><span>Driver SOS and arrival check-ins, monitored from one screen</span></li><li style="display:flex;gap:10px;font-size:15px;line-height:22px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#35C6CE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M5 12l5 5 9-10"></path></svg><span>Incident reports ready for your insurer</span></li></ul></div>
+<div style="margin-top:auto;border-top:1px solid #22303A;padding-top:16px;display:flex;flex-direction:column;gap:4px"><p style="margin:0;font-size:18px;font-weight:800">NGN 3,000 to 10,000</p><p style="margin:0;font-size:12px;line-height:17px" class="mut">per vehicle per month</p></div>
+<a href="#start" style="background:#35C6CE;color:#061316;border:0;text-decoration:none;font-weight:800;font-size:15px;padding:14px 18px;border-radius:10px;text-align:center">Book a fleet demo</a>
+</article>
+<article style="background:#0A0F12;border:1px solid #22303A;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:16px;box-sizing:border-box">
+<p class="eb" style="color:#93A3AB">Platforms, insurers and risk teams</p>
+<h3 style="margin:0;font-size:24px;line-height:30px">Route-risk API and data</h3>
+<p style="margin:0;font-size:14px;line-height:21px" class="mut"><b style="color:#E9F1F2">Who:</b> ride-hailing, logistics and booking platforms, goods-in-transit and travel insurers, corporate security and risk consultancies.</p>
+<p style="margin:0;font-size:14px;line-height:21px" class="mut"><b style="color:#E9F1F2">Your problem:</b> you price, route or approve trips without a current, structured view of highway security.</p>
+<div style="border-top:1px solid #22303A;padding-top:16px;display:flex;flex-direction:column;gap:10px"><p style="margin:0;font-size:13px;font-weight:800;color:#E9F1F2">What you get</p><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px"><li style="display:flex;gap:10px;font-size:15px;line-height:22px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#35C6CE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M5 12l5 5 9-10"></path></svg><span>Risk scores for any route, by segment and time of day</span></li><li style="display:flex;gap:10px;font-size:15px;line-height:22px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#35C6CE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M5 12l5 5 9-10"></path></svg><span>Live incident feed with confidence labels</span></li><li style="display:flex;gap:10px;font-size:15px;line-height:22px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#35C6CE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M5 12l5 5 9-10"></path></svg><span>Data licence for risk pricing and claims</span></li><li style="display:flex;gap:10px;font-size:15px;line-height:22px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#35C6CE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M5 12l5 5 9-10"></path></svg><span>Corridor risk reports and historical exports</span></li></ul></div>
+<div style="margin-top:auto;border-top:1px solid #22303A;padding-top:16px;display:flex;flex-direction:column;gap:4px"><p style="margin:0;font-size:18px;font-weight:800">From USD 300 a month</p><p style="margin:0;font-size:12px;line-height:17px" class="mut">API tiers; insurance and report deals negotiated</p></div>
+<a href="#start" style="background:#0A0F12;color:#E9F1F2;border:1px solid #22303A;text-decoration:none;font-weight:800;font-size:15px;padding:14px 18px;border-radius:10px;text-align:center">Request API access</a>
+</article>
+<article style="background:#0A0F12;border:1px solid #22303A;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:16px;box-sizing:border-box">
+<p class="eb" style="color:#93A3AB">Government and agencies</p>
+<h3 style="margin:0;font-size:24px;line-height:30px">Agency console</h3>
+<p style="margin:0;font-size:14px;line-height:21px" class="mut"><b style="color:#E9F1F2">Who:</b> FRSC, the Nigeria Police Force, state governments, state security outfits and security trust funds.</p>
+<p style="margin:0;font-size:14px;line-height:21px" class="mut"><b style="color:#E9F1F2">Your problem:</b> reports reach you late and scattered, and the public cannot see what you have confirmed or cleared.</p>
+<div style="border-top:1px solid #22303A;padding-top:16px;display:flex;flex-direction:column;gap:10px"><p style="margin:0;font-size:13px;font-weight:800;color:#E9F1F2">What you get</p><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px"><li style="display:flex;gap:10px;font-size:15px;line-height:22px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#35C6CE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M5 12l5 5 9-10"></path></svg><span>Live incident feed and heat maps for deployment</span></li><li style="display:flex;gap:10px;font-size:15px;line-height:22px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#35C6CE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M5 12l5 5 9-10"></path></svg><span>Early-warning alerts for your area</span></li><li style="display:flex;gap:10px;font-size:15px;line-height:22px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#35C6CE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M5 12l5 5 9-10"></path></svg><span>A "confirmed by agency" stamp the public sees</span></li><li style="display:flex;gap:10px;font-size:15px;line-height:22px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#35C6CE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M5 12l5 5 9-10"></path></svg><span>Data-sharing agreement on agreed terms</span></li></ul></div>
+<div style="margin-top:auto;border-top:1px solid #22303A;padding-top:16px;display:flex;flex-direction:column;gap:4px"><p style="margin:0;font-size:18px;font-weight:800">Licence or partnership</p><p style="margin:0;font-size:12px;line-height:17px" class="mut">Dashboard licence, analytics contract or MoU</p></div>
+<a href="#start" style="background:#0A0F12;color:#E9F1F2;border:1px solid #22303A;text-decoration:none;font-weight:800;font-size:15px;padding:14px 18px;border-radius:10px;text-align:center">Talk to partnerships</a>
+</article>
+<article style="background:#0A0F12;border:1px solid #22303A;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:16px;box-sizing:border-box">
+<p class="eb" style="color:#93A3AB">Travellers and families</p>
+<h3 style="margin:0;font-size:24px;line-height:30px">Watchman app</h3>
+<p style="margin:0;font-size:14px;line-height:21px" class="mut"><b style="color:#E9F1F2">Who:</b> intercity passengers, private motorists and the families waiting for them to arrive.</p>
+<p style="margin:0;font-size:14px;line-height:21px" class="mut"><b style="color:#E9F1F2">Your problem:</b> the only warning you get is an unverified WhatsApp message.</p>
+<div style="border-top:1px solid #22303A;padding-top:16px;display:flex;flex-direction:column;gap:10px"><p style="margin:0;font-size:13px;font-weight:800;color:#E9F1F2">What you get</p><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px"><li style="display:flex;gap:10px;font-size:15px;line-height:22px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#35C6CE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M5 12l5 5 9-10"></path></svg><span>Live map of reported incidents</span></li><li style="display:flex;gap:10px;font-size:15px;line-height:22px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#35C6CE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M5 12l5 5 9-10"></path></svg><span>Route risk with reasons and a safer departure time</span></li><li style="display:flex;gap:10px;font-size:15px;line-height:22px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#35C6CE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M5 12l5 5 9-10"></path></svg><span>Alerts for reports on the road ahead</span></li><li style="display:flex;gap:10px;font-size:15px;line-height:22px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#35C6CE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M5 12l5 5 9-10"></path></svg><span>SOS, trip check-in and one-tap reporting</span></li></ul></div>
+<div style="margin-top:auto;border-top:1px solid #22303A;padding-top:16px;display:flex;flex-direction:column;gap:4px"><p style="margin:0;font-size:18px;font-weight:800">Free</p><p style="margin:0;font-size:12px;line-height:17px" class="mut">Premium NGN 1,500 to 3,000 a month: more saved routes, family tracking, no ads</p></div>
+<a href="#start" style="background:#0A0F12;color:#E9F1F2;border:1px solid #22303A;text-decoration:none;font-weight:800;font-size:15px;padding:14px 18px;border-radius:10px;text-align:center">Get early access</a>
+</article>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;border:1px solid #22303A;border-radius:18px;padding:24px 28px;background:#0A0F12">
+<p style="margin:0;font-size:17px;line-height:26px;max-width:700px"><b>Why fleets come first.</b> <span class="mut">One bus company or haulage fleet puts hundreds of reporting vehicles on the exact highways that matter from day one. Your drivers make the map; the map protects your drivers.</span></p>
+<a href="#start" style="color:#35C6CE;font-weight:800;font-size:15px;text-decoration:none">Join the closed pilot →</a>
+</div>
+<p style="margin:0;font-size:13px" class="mut">Indicative pricing for the pilot. Also built to work with transport unions, telematics providers, telcos and incident data groups.</p>
+</div>
+</section>
+
+<section id="live" style="border-top:1px solid #22303A;background:#0A0F12">
+<div class="wrap" style="padding-top:96px;padding-bottom:96px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:720px">
+<p class="eb" style="display:flex;align-items:center;gap:10px"><span style="position:relative;width:8px;height:8px;border-radius:50%;background:#35C6CE;display:inline-block"><span style="position:absolute;inset:0;border-radius:50%;background:#35C6CE;animation:pulse 2s ease-out infinite"></span></span>The live picture</p>
+<h2 class="h2">Reports appear, get confirmed, fade and expire. The map never shows stale panic.</h2>
+</div>
+<p style="margin:0;font-size:13px;line-height:19px;color:#E9F1F2;background:#0D3A40;border-radius:10px;padding:10px 14px;max-width:340px"><b>Simulated data.</b> This demo plays invented reports to show how Watchman behaves. Real reports start with the pilot.</p>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:stretch">
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:12px">
+<div style="position:relative;width:100%;aspect-ratio:640 / 560;background:#0E1519;border:1px solid #22303A;border-radius:18px;overflow:hidden">
+<svg viewBox="0 0 640 560" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">
+<defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#121A1F" stroke-width="1"></path></pattern></defs>
+<rect width="640" height="560" fill="url(#g)"></rect>
+<polyline points="420,50 395,110 360,170 345,205 330,240 318,285 300,330 286,372 260,430 245,480 230,535" fill="none" stroke="#22303A" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"></polyline>
+<polyline points="330,240 280,228 230,215 170,200 110,190" fill="none" stroke="#22303A" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"></polyline>
+<polyline points="330,240 360,275 400,330 440,380" fill="none" stroke="#22303A" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"></polyline>
+<polyline points="260,430 330,445 420,450" fill="none" stroke="#22303A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></polyline>
+<g fill="#E9F1F2"><circle cx="420" cy="50" r="5"></circle><circle cx="360" cy="170" r="4"></circle><circle cx="330" cy="240" r="6"></circle><circle cx="170" cy="200" r="4"></circle><circle cx="400" cy="330" r="4"></circle><circle cx="260" cy="430" r="6"></circle><circle cx="230" cy="535" r="4"></circle></g>
+<g fill="#93A3AB" font-family="Manrope, Arial, sans-serif" font-size="14" font-weight="700"><text x="434" y="55">Kano</text><text x="374" y="175">Zaria</text><text x="344" y="236">Kaduna</text><text x="128" y="186">Birnin Gwari</text><text x="414" y="334">Kachia</text><text x="196" y="436">Abuja</text><text x="244" y="540">Lokoja</text></g>
+</svg>
+<div id="wm-pins"></div>
+<div style="position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:8px;background:rgba(18,26,31,.9);border:1px solid #22303A;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;color:#93A3AB"><span style="color:#E9F1F2;font-variant-numeric:tabular-nums"><span id="wm-clock">--:--</span></span> simulated time</div>
+<div id="wm-sel"></div>
+</div>
+<p style="margin:0;font-size:13px;line-height:19px;color:#93A3AB"><span id="wm-silence"></span></p>
+</div>
+
+<div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+<div style="background:#121A1F;border:1px solid #22303A;border-radius:10px;padding:14px"><p style="margin:0;font-size:28px;font-weight:700;font-variant-numeric:tabular-nums"><span id="wm-nActive">0</span></p><p style="margin:2px 0 0;font-size:12px;line-height:16px;color:#93A3AB">Active reports</p></div>
+<div style="background:#121A1F;border:1px solid #22303A;border-radius:10px;padding:14px"><p style="margin:0;font-size:28px;font-weight:700;font-variant-numeric:tabular-nums"><span id="wm-nSure">0</span></p><p style="margin:2px 0 0;font-size:12px;line-height:16px;color:#93A3AB">Likely or confirmed</p></div>
+<div style="background:#121A1F;border:1px solid #22303A;border-radius:10px;padding:14px"><p style="margin:0;font-size:28px;font-weight:700;font-variant-numeric:tabular-nums"><span id="wm-nCleared">0</span></p><p style="margin:2px 0 0;font-size:12px;line-height:16px;color:#93A3AB">Ended and cleared</p></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px" role="group" aria-label="Show report types">
+<span id="wm-chips" style="display:contents"></span>
+</div>
+<div style="background:#121A1F;border:1px solid #22303A;border-radius:18px;padding:18px 18px 6px;flex:1;display:flex;flex-direction:column">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px"><p class="eb" style="color:#93A3AB">Latest reports</p><button type="button" id="wm-play" aria-pressed="false" style="background:#0A0F12;border:1px solid #22303A;color:#E9F1F2;border-radius:10px;min-height:36px;padding:0 12px;cursor:pointer;font:inherit;font-size:13px;font-weight:700">Pause</button></div>
+<ul style="list-style:none;margin:0;padding:0;min-height:372px">
+<span id="wm-feed" style="display:contents"></span>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="watching" style="border-top:1px solid #22303A">
+<div class="wrap" style="padding-top:96px;padding-bottom:96px;display:flex;flex-direction:column;gap:56px">
+<p style="margin:0;font-size:clamp(26px,3.4vw,40px);line-height:1.25;font-weight:600;letter-spacing:-.01em;max-width:960px">Every day, someone in a motor park asks the same question.<br><span style="color:#35C6CE">Is the road okay?</span><br><span class="mut">Today the answer is a rumour on WhatsApp. Watchman makes it a map.</span></p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px">
+<div class="card"><p style="margin:0;font-size:48px;font-weight:700;letter-spacing:-.02em;color:#E9F1F2">1,145</p><p style="margin:8px 0 0;font-size:15px;line-height:22px" class="mut">kidnapping attacks by criminal groups, Jan 2025 to mid-April 2026. <span style="font-size:12px">ACLED via BBC Pidgin</span></p></div>
+<div class="card"><p style="margin:0;font-size:48px;font-weight:700;letter-spacing:-.02em;color:#E9F1F2">500</p><p style="margin:8px 0 0;font-size:15px;line-height:22px" class="mut">security incidents in August 2026, 67% of them in the North. <span style="font-size:12px">Eons Intelligence</span></p></div>
+<div class="card"><p style="margin:0;font-size:48px;font-weight:700;letter-spacing:-.02em;color:#E9F1F2">~Half</p><p style="margin:8px 0 0;font-size:15px;line-height:22px" class="mut">of verified incidents in April 2026 were banditry and armed attacks. <span style="font-size:12px">CLEEN Foundation</span></p></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:#22303A;border:1px solid #22303A;border-radius:18px;overflow:hidden">
+<div style="background:#0A0F12;padding:24px"><p class="eb" style="color:#93A3AB">Maps apps</p><p style="margin:10px 0 0;font-size:15px;line-height:22px">Traffic and closures. <span class="mut">No security layer.</span></p></div>
+<div style="background:#0A0F12;padding:24px"><p class="eb" style="color:#93A3AB">Emergency lines</p><p style="margin:10px 0 0;font-size:15px;line-height:22px">112, 199, 122. <span class="mut">Response after the fact, not avoidance before.</span></p></div>
+<div style="background:#0A0F12;padding:24px"><p class="eb" style="color:#93A3AB">WhatsApp and X</p><p style="margin:10px 0 0;font-size:15px;line-height:22px">Fast. <span class="mut">Unverified, often fake, no map.</span></p></div>
+<div style="background:#0A0F12;padding:24px"><p class="eb" style="color:#93A3AB">Private risk firms</p><p style="margin:10px 0 0;font-size:15px;line-height:22px">Analyst alerts. <span class="mut">Expensive and not for the public.</span></p></div>
+</div>
+</div>
+</section>
+
+<section id="verifying" style="background:#121A1F;border-top:1px solid #22303A">
+<div class="wrap" style="padding-top:96px;padding-bottom:96px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:760px"><p class="eb">How it works</p><h2 class="h2">No single source is enough. Watchman fuses many weak signals into one trusted alert.</h2></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+<div style="border:1px solid #22303A;border-radius:18px;padding:24px;background:#0A0F12"><p style="margin:0;font-family:Michroma,sans-serif;font-size:13px;color:#35C6CE">01</p><h3 style="margin:14px 0 8px;font-size:20px">Traveller reports</h3><p style="margin:0;font-size:15px;line-height:22px" class="mut">One tap, a photo or voice note, anonymous if you like. Works offline and sends when signal returns.</p></div>
+<div style="border:1px solid #22303A;border-radius:18px;padding:24px;background:#0A0F12"><p style="margin:0;font-family:Michroma,sans-serif;font-size:13px;color:#35C6CE">02</p><h3 style="margin:14px 0 8px;font-size:20px">Movement anomalies</h3><p style="margin:0;font-size:15px;line-height:22px" class="mut">Sudden stops, mass U-turns, traffic vanishing from a busy corridor, read from anonymised trip traces.</p></div>
+<div style="border:1px solid #22303A;border-radius:18px;padding:24px;background:#0A0F12"><p style="margin:0;font-family:Michroma,sans-serif;font-size:13px;color:#35C6CE">03</p><h3 style="margin:14px 0 8px;font-size:20px">Fleet telematics</h3><p style="margin:0;font-size:15px;line-height:22px" class="mut">Buses and trucks send stops, harsh braking, route deviations and driver SOS from the highways that matter.</p></div>
+<div style="border:1px solid #22303A;border-radius:18px;padding:24px;background:#0A0F12"><p style="margin:0;font-family:Michroma,sans-serif;font-size:13px;color:#35C6CE">04</p><h3 style="margin:14px 0 8px;font-size:20px">News and data feeds</h3><p style="margin:0;font-size:15px;line-height:22px" class="mut">Nigerian news and monitoring data, read by machine and checked by people, marked Unverified until confirmed.</p></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:stretch">
+<div style="flex:1 1 420px;min-width:0;background:#0D3A40;border-radius:18px;padding:32px;display:flex;flex-direction:column;gap:16px">
+<h3 style="margin:0;font-size:24px">Every pin says how sure we are</h3>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<span style="border:1px dashed #93A3AB;color:#E9F1F2;font-size:13px;font-weight:700;padding:6px 10px;border-radius:4px">Unverified</span>
+<span style="background:#E9F1F2;color:#061316;font-size:13px;font-weight:700;padding:6px 10px;border-radius:4px">Likely</span>
+<span style="background:#35C6CE;color:#061316;font-size:13px;font-weight:700;padding:6px 10px;border-radius:4px">Confirmed</span>
+</div>
+<p style="margin:0;font-size:15px;line-height:23px;color:#E9F1F2">One trusted reporter, or three independent people within 5 km and 30 minutes, moves a report to Likely. Agency confirmation makes it Confirmed. Old pins fade and disappear, so the map never shows stale panic.</p>
+</div>
+<div style="flex:1 1 420px;min-width:0;border:1px solid #22303A;border-radius:18px;padding:32px;display:flex;flex-direction:column;gap:14px;background:#0A0F12">
+<h3 style="margin:0;font-size:24px">What gets reported</h3>
+<div style="display:flex;align-items:center;gap:12px;font-size:15px"><span style="width:14px;height:14px;border-radius:50%;background:#FF6B6B;flex:none"></span><b>Security</b><span class="mut">Attack, kidnapping, armed robbery, gunfire</span></div>
+<div style="display:flex;align-items:center;gap:12px;font-size:15px"><span style="width:14px;height:14px;border-radius:50%;background:#FF9A4D;flex:none"></span><b>Caution</b><span class="mut">Illegal checkpoint, vehicles turning back</span></div>
+<div style="display:flex;align-items:center;gap:12px;font-size:15px"><span style="width:14px;height:14px;border-radius:50%;background:#9DB0FF;flex:none"></span><b>Obstruction</b><span class="mut">Fallen tree, flooding, burnt vehicle, crash</span></div>
+<div style="display:flex;align-items:center;gap:12px;font-size:15px"><span style="width:14px;height:14px;border-radius:50%;background:#A3B1B8;flex:none"></span><b>Ended</b><span class="mut">Road reopened, incident cleared</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="app" style="border-top:1px solid #22303A">
+<div class="wrap" style="padding-top:96px;padding-bottom:96px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:760px"><p class="eb">The traveller app</p><h2 class="h2">Looks like the map you know. Built around the question you actually have.</h2></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+<div class="card"><h3 style="margin:0 0 8px;font-size:19px">Live incident map</h3><p style="margin:0;font-size:15px;line-height:22px" class="mut">Pins with a time, a confidence label and a count of people who confirmed or denied.</p></div>
+<div class="card"><h3 style="margin:0 0 8px;font-size:19px">Route risk</h3><p style="margin:0;font-size:15px;line-height:22px" class="mut">Low reported risk, Elevated, High or Avoid, with the reasons and a later departure window.</p></div>
+<div class="card"><h3 style="margin:0 0 8px;font-size:19px">Alerts ahead</h3><p style="margin:0;font-size:15px;line-height:22px" class="mut">Push alerts for new reports on your route or saved corridors.</p></div>
+<div class="card"><h3 style="margin:0 0 8px;font-size:19px">SOS and check-in</h3><p style="margin:0;font-size:15px;line-height:22px" class="mut">Share live location with chosen contacts, dial 112, or alert family if you have not arrived by a set time.</p></div>
+<div class="card"><h3 style="margin:0 0 8px;font-size:19px">Report later</h3><p style="margin:0;font-size:15px;line-height:22px" class="mut">Save the time and place now, send when you are safely away. Nobody reports in view of attackers.</p></div>
+<div class="card"><h3 style="margin:0 0 8px;font-size:19px">Your language, low data</h3><p style="margin:0;font-size:15px;line-height:22px" class="mut">English, Hausa and Pidgin at launch; Yoruba and Igbo next. SMS and USSD alerts for feature phones.</p></div>
+</div>
+</div>
+</section>
+
+<section id="safety" style="border-top:1px solid #22303A">
+<div class="wrap" style="padding-top:96px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:48px">
+<div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:16px"><p class="eb">Safety by design</p><h2 class="h2">A map criminals cannot use against you.</h2><p style="margin:0;font-size:16px;line-height:25px" class="mut">The biggest risks are misuse of the map and loss of trust from false alerts. Both are designed against from day one.</p></div>
+<div style="flex:1 1 520px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px">
+<div style="border-top:2px solid #35C6CE;padding-top:16px"><h3 style="margin:0 0 6px;font-size:17px">No live positions</h3><p style="margin:0;font-size:15px;line-height:22px" class="mut">Users, fleets and patrols never appear on the public map. Patrol sightings are delayed and blurred.</p></div>
+<div style="border-top:2px solid #35C6CE;padding-top:16px"><h3 style="margin:0 0 6px;font-size:17px">Reporters stay hidden</h3><p style="margin:0;font-size:15px;line-height:22px" class="mut">Identity is never shown to others, and never shared with partners without consent.</p></div>
+<div style="border-top:2px solid #35C6CE;padding-top:16px"><h3 style="margin:0 0 6px;font-size:17px">False reports cost you</h3><p style="margin:0;font-size:15px;line-height:22px" class="mut">Reputation scoring, spoof checks, 24/7 moderation and bans for knowingly false reports.</p></div>
+<div style="border-top:2px solid #35C6CE;padding-top:16px"><h3 style="margin:0 0 6px;font-size:17px">Your data is not for sale</h3><p style="margin:0;font-size:15px;line-height:22px" class="mut">We never sell individual location data. Built to the Nigeria Data Protection Act 2023.</p></div>
+</div>
+</div>
+</section>
+
+<section id="start" style="background:radial-gradient(ellipse 70% 90% at 50% 100%,#0D3A40 0%,#0A0F12 75%);border-top:1px solid #22303A">
+<div class="wrap" style="padding-top:104px;padding-bottom:104px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px">
+<p class="eb">Closed pilot · now signing partners</p>
+<h2 class="h2" style="font-size:clamp(34px,5vw,56px);max-width:820px">Know before you go.</h2>
+<p style="margin:0;font-size:17px;line-height:27px;max-width:620px" class="mut">We are signing bus operators, haulage fleets and union branches for a closed pilot on two to three highway corridors. Tell us who you are and we will show you what Watchman can do for you.</p>
+<form style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%;max-width:680px" onsubmit="event.preventDefault();this.querySelector('button').textContent='Thanks, we will be in touch'">
+<label for="em" style="position:absolute;left:-9999px">Email</label>
+<input id="em" type="email" placeholder="you@company.com" style="flex:1 1 240px;min-width:0;background:#121A1F;border:1px solid #22303A;color:#E9F1F2;font:inherit;font-size:16px;padding:15px 16px;border-radius:10px">
+<label for="role" style="position:absolute;left:-9999px">I am a</label>
+<select id="role" style="flex:0 1 200px;background:#121A1F;border:1px solid #22303A;color:#E9F1F2;font:inherit;font-size:16px;padding:15px 12px;border-radius:10px"><option>Fleet or transport operator</option><option>Platform or insurer</option><option>Government or agency</option><option>Traveller</option></select>
+<button type="submit" style="background:#35C6CE;color:#061316;border:0;font:inherit;font-weight:800;font-size:16px;padding:15px 24px;border-radius:10px;cursor:pointer">Request access</button>
+</form>
+</div>
+</section>
+
+<div style="background:#0D3A40">
+<p class="wrap" style="margin:0 auto;padding-top:16px;padding-bottom:16px;font-size:14px;line-height:21px;color:#E9F1F2;text-align:center">Based only on reported incidents. No reports does not mean safe. Use your judgement and call 112 in an emergency (199 police, 122 FRSC).</p>
+</div>
+
+<footer style="border-top:1px solid #22303A">
+<div class="wrap" style="padding-top:48px;padding-bottom:48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-family:Michroma,sans-serif;font-size:20px;letter-spacing:.13em">WATCHMAN</span>
+<span style="font-size:14px" class="mut">by Megasis Network · Abuja · London</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:40px;font-size:14px;line-height:28px">
+<div style="display:flex;flex-direction:column"><span style="font-weight:700">Product</span><a href="#app" style="color:#93A3AB;text-decoration:none">Traveller app</a><a href="#customers" style="color:#93A3AB;text-decoration:none">Fleets and API</a><a href="#safety" style="color:#93A3AB;text-decoration:none">Safety</a></div>
+<div style="display:flex;flex-direction:column"><span style="font-weight:700">Company</span><a href="https://megasisnetwork.co.uk" style="color:#93A3AB;text-decoration:none">Megasis Network</a><a href="mailto:hello@megasisnetwork.co.uk" style="color:#93A3AB;text-decoration:none">hello@megasisnetwork.co.uk</a><a href="#top" style="color:#93A3AB;text-decoration:none">Terms and disclaimers</a></div>
+</div>
+</div>
+<p class="wrap" style="margin:0 auto;padding-bottom:40px;font-size:12px;line-height:18px;color:#93A3AB">Watchman is not an emergency service and does not guarantee that any report is accurate, complete or current. Statistics: ACLED via BBC Pidgin (2026), Eons Intelligence via The Guardian Nigeria (Aug 2026), CLEEN Foundation Public Safety and Security Tracker (Apr 2026).</p>
+</footer>
+</div>
+<script>
+
+const W_COL = { critical: '#FF6B6B', caution: '#FF9A4D', info: '#9DB0FF', ended: '#A3B1B8' };
+const W_TYPES = [
+  { cat: 'critical', t: 'Armed attack reported', life: 360 },
+  { cat: 'critical', t: 'Kidnapping reported', life: 360 },
+  { cat: 'caution', t: 'Illegal checkpoint', life: 180 },
+  { cat: 'caution', t: 'Vehicles turning back', life: 150 },
+  { cat: 'caution', t: 'Stranded convoy', life: 180 },
+  { cat: 'info', t: 'Broken-down truck', life: 180 },
+  { cat: 'info', t: 'Flooding on the road', life: 300 },
+  { cat: 'info', t: 'Crash, one lane blocked', life: 150 },
+  { cat: 'info', t: 'Fallen tree', life: 240 }
+];
+const W_SPOTS = [
+  { c: 'Abuja–Kaduna', km: 38, x: 275, y: 395 }, { c: 'Abuja–Kaduna', km: 72, x: 290, y: 360 },
+  { c: 'Abuja–Kaduna', km: 96, x: 301, y: 328 }, { c: 'Abuja–Kaduna', km: 131, x: 316, y: 290 },
+  { c: 'Kaduna–Kano', km: 44, x: 352, y: 186 }, { c: 'Kaduna–Kano', km: 118, x: 386, y: 128 },
+  { c: 'Kaduna–Birnin Gwari', km: 30, x: 268, y: 225 }, { c: 'Kaduna–Birnin Gwari', km: 75, x: 205, y: 208 },
+  { c: 'Kaduna–Kachia', km: 40, x: 362, y: 278 }, { c: 'Kaduna–Kachia', km: 82, x: 394, y: 322 },
+  { c: 'Abuja–Lokoja', km: 60, x: 247, y: 476 }, { c: 'Abuja–Lokoja', km: 120, x: 236, y: 515 },
+  { c: 'Abuja–Keffi', km: 34, x: 340, y: 446 }
+];
+const W_CATS = [
+  { id: 'critical', label: 'Security' }, { id: 'caution', label: 'Caution' },
+  { id: 'info', label: 'Obstruction' }, { id: 'ended', label: 'Ended' }
+];
+function wPick(a) { return a[Math.floor(Math.random() * a.length)]; }
+function wMake(id, t) {
+  const r = Math.random();
+  const pool = W_TYPES.filter(x => r < 0.22 ? x.cat === 'critical' : r < 0.5 ? x.cat === 'caution' : x.cat === 'info');
+  const ty = wPick(pool), sp = wPick(W_SPOTS);
+  return { id, cat: ty.cat, title: ty.t, life: ty.life, corridor: sp.c, km: sp.km + Math.round(Math.random() * 6 - 3),
+    x: sp.x + Math.random() * 10 - 5, y: sp.y + Math.random() * 10 - 5, t, conf: 0, votes: 1, ended: false, endedAt: 0 };
+}
+function wAgo(m) { return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min ago'; }
+const W_CONF = ['Unverified', 'Likely', 'Confirmed'];
+function wVotes(r) { return r.conf === 0 ? r.votes + (r.votes === 1 ? ' report' : ' reports') : r.votes + ' people confirmed'; }
+
+
+(function(){
+  const $ = id => document.getElementById(id);
+  const PIN = new Map(), CHIP = new Map();
+  const S = { now: 18*60+40, reports: [], nextId: 1, cleared: 3, paused: false, sel: null,
+    show: { critical: true, caution: true, info: true, ended: true } };
+  for (let i = 0; i < 8; i++) {
+    const r = wMake(S.nextId++, S.now - Math.floor(Math.random() * 90));
+    const age = S.now - r.t;
+    r.conf = age > 70 && Math.random() < 0.5 ? 2 : age > 20 && Math.random() < 0.6 ? 1 : 0;
+    r.votes = 1 + r.conf * 2 + Math.floor(Math.random() * 3);
+    S.reports.push(r);
+  }
+  function tick() {
+    const now = S.now + 4, keep = [];
+    for (const r of S.reports) {
+      const age = now - r.t;
+      if (r.ended) { if (now - r.endedAt < 50) keep.push(r); continue; }
+      if (age > r.life || (r.cat === 'info' && age > 60 && Math.random() < 0.03)) { r.ended = true; r.endedAt = now; S.cleared++; keep.push(r); continue; }
+      if (r.conf === 0 && Math.random() < 0.14) { r.conf = 1; r.votes += 2; }
+      else if (r.conf === 1 && Math.random() < 0.05) { r.conf = 2; r.votes += 1; }
+      else if (Math.random() < 0.2) r.votes += 1;
+      keep.push(r);
+    }
+    if (keep.filter(r => !r.ended).length < 12 && Math.random() < 0.45) keep.push(wMake(S.nextId++, now));
+    S.now = now; S.reports = keep;
+    if (!keep.some(r => r.id === S.sel)) S.sel = null;
+    render();
+  }
+  function render() {
+    const now = S.now, vis = r => r.ended ? S.show.ended : S.show[r.cat];
+    const shown = S.reports.filter(vis);
+    const pins = $('wm-pins'), seen = new Set();
+    for (const r of shown) {
+      seen.add(r.id);
+      const age = now - r.t, col = r.ended ? W_COL.ended : W_COL[r.cat];
+      const sz = r.cat === 'critical' && !r.ended ? 24 : 20;
+      const fade = r.ended ? 0.45 : Math.max(0.35, 1 - 0.6 * age / r.life);
+      let b = PIN.get(r.id);
+      if (!b) { b = document.createElement('button'); b.type = 'button'; b.onclick = () => { S.sel = r.id; render(); }; PIN.set(r.id, b); pins.appendChild(b); }
+      b.setAttribute('aria-label', (r.ended ? 'Ended: ' : '') + r.title + ', ' + r.corridor + ' km ' + r.km + ', ' + wAgo(age));
+      b.style.cssText = 'position:absolute;left:' + (r.x/640*100).toFixed(2) + '%;top:' + (r.y/560*100).toFixed(2) + '%;width:' + sz + 'px;height:' + sz + 'px;margin:' + (-sz/2) + 'px 0 0 ' + (-sz/2) + 'px;border-radius:50%;padding:0;cursor:pointer;background:' + col + ';opacity:' + ((r.conf === 0 && !r.ended ? 0.55 : 1) * fade).toFixed(2) + ';border:' + '3px solid #0A0F12' + ';box-shadow:' + (S.sel === r.id ? '0 0 0 3px #35C6CE' : 'none') + ';transition:opacity .8s';
+      let inner = '';
+      if (age < 10 && !r.ended) inner = '<span style="position:absolute;inset:-3px;border-radius:50%;border:2px solid ' + col + ';animation:pulse 2s ease-out infinite"></span>';
+      if (r.conf === 2 && !r.ended) inner += '<span style="position:absolute;right:-7px;top:-7px;width:12px;height:12px;border-radius:50%;background:#35C6CE;border:2px solid #0A0F12;display:flex;align-items:center;justify-content:center"><svg width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="#061316" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>';
+      if (b.dataset.inner !== inner) { b.innerHTML = inner; b.dataset.inner = inner; }
+    }
+    for (const [id, el] of PIN) if (!seen.has(id)) { el.remove(); PIN.delete(id); }
+    const selR = S.reports.find(r => r.id === S.sel), sel = $('wm-sel');
+    if (selR) {
+      const bg = selR.ended ? W_COL.ended : W_COL[selR.cat];
+      sel.innerHTML = '<div style="position:absolute;left:14px;right:14px;bottom:14px;max-width:340px;background:#121A1F;border:1px solid #22303A;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span style="font-size:12px;font-weight:800;padding:4px 8px;border-radius:4px;background:' + bg + ';color:#061316">' + (selR.ended ? 'ENDED' : W_CONF[selR.conf].toUpperCase()) + '</span><button type="button" id="wm-close" aria-label="Close details" style="background:none;border:0;color:#93A3AB;cursor:pointer;width:32px;height:32px;font:inherit;font-size:20px;line-height:1">×</button></div><p style="margin:0;font-size:17px;line-height:23px;font-weight:800">' + selR.title + '</p><p style="margin:0;font-size:13px;line-height:18px;color:#93A3AB">' + selR.corridor + ', km ' + selR.km + ' · reported ' + wAgo(now - selR.t) + ' · ' + wVotes(selR) + '</p></div>';
+      $('wm-close').onclick = () => { S.sel = null; render(); };
+    } else sel.textContent = '';
+    const live = S.reports.filter(r => !r.ended);
+    const quiet = ['Kaduna–Kano','Abuja–Lokoja','Kaduna–Birnin Gwari','Kaduna–Kachia'].find(c => !live.some(r => r.corridor === c && now - r.t < 60));
+    $('wm-silence').textContent = quiet ? 'No new reports on ' + quiet + ' in the last hour. That does not mean it is safe.' : 'Every corridor shown has a report in the last hour. Tap a pin for details.';
+    $('wm-nActive').textContent = live.length;
+    $('wm-nSure').textContent = live.filter(r => r.conf > 0).length;
+    $('wm-nCleared').textContent = S.cleared;
+    $('wm-clock').textContent = String(Math.floor(now/60)%24).padStart(2,'0') + ':' + String(now%60).padStart(2,'0');
+    const chips = $('wm-chips');
+    for (const c of W_CATS) {
+      const on = S.show[c.id];
+      let b = CHIP.get(c.id);
+      if (!b) { b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<span style="width:10px;height:10px;border-radius:50%;background:' + W_COL[c.id] + '"></span>' + c.label; b.onclick = () => { S.show[c.id] = !S.show[c.id]; render(); }; CHIP.set(c.id, b); chips.appendChild(b); }
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.style.cssText = 'display:flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:13px;font-weight:700;background:' + (on ? '#121A1F' : 'transparent') + ';color:' + (on ? '#E9F1F2' : '#93A3AB') + ';border:1px solid ' + (on ? '#35C6CE' : '#22303A');
+    }
+    const feed = $('wm-feed'); feed.textContent = '';
+    shown.slice().sort((a, b) => (b.ended ? b.endedAt : b.t) - (a.ended ? a.endedAt : a.t)).slice(0, 6).forEach(r => {
+      const li = document.createElement('li');
+      li.style.cssText = 'display:flex;gap:12px;padding:12px 0;border-top:1px solid #22303A;opacity:' + (r.ended ? '0.7' : '1');
+      li.innerHTML = '<span style="width:10px;height:10px;border-radius:50%;background:' + (r.ended ? W_COL.ended : W_COL[r.cat]) + ';margin-top:6px;flex:none"></span><div style="min-width:0"><p style="margin:0;font-size:14px;line-height:20px;font-weight:700">' + (r.ended ? 'Ended · ' : '') + r.title + ', ' + r.corridor + ' km ' + r.km + '</p><p style="margin:2px 0 0;font-size:12px;line-height:16px;color:#93A3AB">' + (r.ended ? 'Cleared ' + wAgo(now - r.endedAt) : wAgo(now - r.t) + ' · ' + W_CONF[r.conf] + ' · ' + wVotes(r)) + '</p></div>';
+      feed.appendChild(li);
+    });
+    $('wm-play').textContent = S.paused ? 'Play' : 'Pause';
+    $('wm-play').setAttribute('aria-pressed', S.paused ? 'true' : 'false');
+  }
+  const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let timer = null;
+  function sync() { clearInterval(timer); timer = null; if (!mq.matches && !S.paused) timer = setInterval(tick, 1700); }
+  mq.addEventListener && mq.addEventListener('change', sync);
+  $('wm-play').onclick = () => { S.paused = !S.paused; render(); sync(); };
+  render(); sync();
+})();
+
+</script>
+</body>
+</html>
