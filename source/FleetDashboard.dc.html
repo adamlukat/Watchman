@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watchman Fleet Dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Michroma&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0F12}
+a{color:#35C6CE}a:hover{color:#7FD3EA}
+.eb{font-family:Michroma,sans-serif;font-size:10px;line-height:14px;letter-spacing:.16em;text-transform:uppercase;color:#93A3AB;margin:0}
+.ft{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13px}
+.ft th{font-weight:700;color:#93A3AB;text-align:left;padding:10px 12px;border-bottom:1px solid #22303A;font-size:12px}
+.ft td{padding:0;border-bottom:1px solid #22303A}
+.ft tbody tr:last-child td{border-bottom:0}
+button:focus-visible,a:focus-visible{outline:2px solid #35C6CE;outline-offset:2px}
+</style>
+</helmet>
+<div style="font-family:Manrope,Arial,sans-serif;color:#E9F1F2;background:#0A0F12;min-height:100vh;display:flex;flex-wrap:wrap;align-items:stretch">
+
+<aside style="flex:1 1 220px;max-width:100%;background:#121A1F;border-right:1px solid #22303A;padding:20px 14px;display:flex;flex-direction:column;gap:22px;box-sizing:border-box">
+<div style="display:flex;align-items:center;gap:10px;padding:0 6px">
+<svg width="32" height="17" viewBox="0 0 40 22" aria-hidden="true"><circle cx="10" cy="11" r="7.5" fill="none" stroke="#35C6CE" stroke-width="5"></circle><circle cx="30" cy="11" r="7.5" fill="none" stroke="#35C6CE" stroke-width="5"></circle><rect x="16" y="8" width="8" height="6" rx="2" fill="#35C6CE"></rect></svg>
+<span style="font-family:Michroma,sans-serif;font-size:13px;letter-spacing:.13em">WATCHMAN</span>
+</div>
+<div style="background:#0A0F12;border:1px solid #22303A;border-radius:10px;padding:10px 12px"><p style="margin:0;font-size:13px;font-weight:800">Demo Logistics Ltd</p><p style="margin:2px 0 0;font-size:12px;color:#93A3AB">Fleet plan · 42 vehicles</p></div>
+<nav aria-label="Fleet" style="display:flex;flex-direction:column;gap:2px">
+<a href="#o" style="text-decoration:none;color:#E9F1F2;background:#0D3A40;font-size:14px;font-weight:800;padding:10px 12px;border-radius:10px">Overview</a>
+<a href="#o" style="text-decoration:none;color:#93A3AB;font-size:14px;font-weight:700;padding:10px 12px">Live map</a>
+<a href="#o" style="text-decoration:none;color:#93A3AB;font-size:14px;font-weight:700;padding:10px 12px">Trips and departures</a>
+<a href="#o" style="text-decoration:none;color:#93A3AB;font-size:14px;font-weight:700;padding:10px 12px">Drivers</a>
+<a href="#o" style="text-decoration:none;color:#93A3AB;font-size:14px;font-weight:700;padding:10px 12px">Alerts and SOS</a>
+<a href="#o" style="text-decoration:none;color:#93A3AB;font-size:14px;font-weight:700;padding:10px 12px">Incident reports</a>
+<a href="#o" style="text-decoration:none;color:#93A3AB;font-size:14px;font-weight:700;padding:10px 12px">API and integrations</a>
+<a href="#o" style="text-decoration:none;color:#93A3AB;font-size:14px;font-weight:700;padding:10px 12px">Billing</a>
+</nav>
+<p style="margin:auto 0 0;font-size:12px;line-height:17px;color:#93A3AB;padding:0 6px">Only your team sees your vehicles. They never appear on the public map.</p>
+</aside>
+
+<main id="o" style="flex:999 1 640px;min-width:0;padding:24px 28px;display:flex;flex-direction:column;gap:20px;box-sizing:border-box">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+<div><h1 style="margin:0;font-size:26px">Fleet overview</h1><p style="margin:4px 0 0;font-size:13px;color:#93A3AB">Sun 20 Dec · 18:48 · updated live</p></div>
+<div style="display:flex;gap:8px;align-items:center"><span style="background:#0D3A40;font-size:12px;font-weight:700;padding:5px 9px;border-radius:4px">Sample data</span><a href="#o" style="background:#35C6CE;color:#061316;text-decoration:none;font-weight:800;font-size:14px;padding:11px 16px;border-radius:10px">Plan a trip</a></div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">
+<div style="background:#121A1F;border:1px solid #22303A;border-radius:10px;padding:14px 16px"><p class="eb">On the road</p><p style="margin:6px 0 0;font-size:28px;font-weight:700">18</p></div>
+<div style="background:#3A1517;border:1px solid #5A2426;border-radius:10px;padding:14px 16px"><p class="eb" style="color:#FFB3B3">Near a report</p><p style="margin:6px 0 0;font-size:28px;font-weight:700;color:#FF6B6B">{{nNear}}</p></div>
+<div style="background:#121A1F;border:1px solid #22303A;border-radius:10px;padding:14px 16px"><p class="eb">Check-ins due</p><p style="margin:6px 0 0;font-size:28px;font-weight:700">3</p></div>
+<div style="background:#121A1F;border:1px solid #22303A;border-radius:10px;padding:14px 16px"><p class="eb">Open SOS</p><p style="margin:6px 0 0;font-size:28px;font-weight:700">0</p></div>
+<div style="background:#121A1F;border:1px solid #22303A;border-radius:10px;padding:14px 16px"><p class="eb">Departures held</p><p style="margin:6px 0 0;font-size:28px;font-weight:700">{{nHeld}}</p></div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:stretch">
+<div style="flex:999 1 460px;min-width:0;position:relative;aspect-ratio:640 / 440;background:#0E1519;border:1px solid #22303A;border-radius:18px;overflow:hidden">
+<svg viewBox="0 40 640 440" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">
+<defs><pattern id="fg" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#121A1F" stroke-width="1"></path></pattern></defs>
+<rect y="40" width="640" height="440" fill="url(#fg)"></rect>
+<polyline points="420,50 395,110 360,170 345,205 330,240 318,285 300,330 286,372 260,430 245,480 230,535" fill="none" stroke="#22303A" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"></polyline>
+<polyline points="330,240 280,228 230,215 170,200 110,190" fill="none" stroke="#22303A" stroke-width="6" stroke-linecap="round"></polyline>
+<polyline points="330,240 360,275 400,330 440,380" fill="none" stroke="#22303A" stroke-width="6" stroke-linecap="round"></polyline>
+<g fill="#93A3AB" font-family="Manrope, Arial, sans-serif" font-size="13" font-weight="700"><text x="434" y="56">Kano</text><text x="374" y="175">Zaria</text><text x="344" y="236">Kaduna</text><text x="130" y="186">Birnin Gwari</text><text x="414" y="334">Kachia</text><text x="198" y="436">Abuja</text></g>
+<circle cx="292" cy="352" r="34" fill="#FF6B6B" fill-opacity=".12" stroke="#FF6B6B" stroke-opacity=".5" stroke-dasharray="4 4"></circle>
+<circle cx="292" cy="352" r="9" fill="#FF6B6B" stroke="#0A0F12" stroke-width="3"></circle>
+<circle cx="205" cy="208" r="9" fill="#FF6B6B" stroke="#0A0F12" stroke-width="3"></circle>
+<circle cx="352" cy="188" r="8" fill="#FF9A4D" stroke="#0A0F12" stroke-width="3"></circle>
+<circle cx="246" cy="474" r="7" fill="#9DB0FF" stroke="#0A0F12" stroke-width="3"></circle>
+</svg>
+<sc-for list="{{veh}}" as="v" hint-placeholder-count="6">
+<button type="button" onClick="{{v.pick}}" aria-label="{{v.label}}" style="position:absolute;left:{{v.x}}%;top:{{v.y}}%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;padding:4px 8px 4px 4px;border-radius:8px;border:2px solid {{v.bd}};background:#0A0F12;color:#E9F1F2;font:inherit;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap"><span style="width:14px;height:14px;border-radius:4px;background:{{v.dot}}"></span>{{v.id}}</button>
+</sc-for>
+</div>
+
+<div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:16px">Needs your attention</h2>
+<sc-for list="{{alerts}}" as="a" hint-placeholder-count="3">
+<div style="background:{{a.bg}};border:1px solid {{a.bd}};border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px;opacity:{{a.op}}">
+<div style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:11px;font-weight:800;color:{{a.col}}">{{a.kind}}</span><span style="font-size:12px;color:#93A3AB">{{a.ago}}</span></div>
+<p style="margin:0;font-size:15px;line-height:21px;font-weight:800">{{a.title}}</p>
+<p style="margin:0;font-size:13px;line-height:19px;color:#C5D1D6">{{a.body}}</p>
+<sc-if value="{{a.open}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
+<button type="button" onClick="{{a.act}}" style="min-height:40px;padding:0 14px;border:0;border-radius:10px;background:#35C6CE;color:#061316;font:inherit;font-weight:800;font-size:13px;cursor:pointer">{{a.actLabel}}</button>
+<button type="button" onClick="{{a.ack}}" style="min-height:40px;padding:0 14px;border:1px solid #22303A;border-radius:10px;background:#0A0F12;color:#E9F1F2;font:inherit;font-weight:700;font-size:13px;cursor:pointer">{{a.ackLabel}}</button>
+</div>
+</sc-if>
+<sc-if value="{{a.done}}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:13px;font-weight:700;color:#35C6CE">{{a.doneText}}</p></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+<div style="flex:999 1 560px;min-width:0;background:#121A1F;border:1px solid #22303A;border-radius:18px;padding:8px 8px 4px">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px 6px"><h2 style="margin:0;font-size:16px">Trips today</h2><span style="font-size:12px;color:#93A3AB">Select a trip to find it on the map</span></div>
+<div style="overflow-x:auto">
+<table class="ft" style="width:100%;min-width:620px">
+<thead><tr><th scope="col" style="width:13%">Vehicle</th><th scope="col" style="width:23%">Route</th><th scope="col" style="width:14%">Departure</th><th scope="col" style="width:17%">Route band</th><th scope="col" style="width:16%">Driver check-in</th><th scope="col" style="width:17%">Status</th></tr></thead>
+<tbody>
+<sc-for list="{{trips}}" as="t" hint-placeholder-count="6">
+<tr style="background:{{t.bg}}">
+<td><button type="button" onClick="{{t.pick}}" style="width:100%;text-align:left;background:none;border:0;color:#E9F1F2;font:inherit;font-weight:800;padding:12px;cursor:pointer;box-shadow:{{t.edge}}">{{t.id}}</button></td>
+<td><div style="padding:12px">{{t.route}}</div></td>
+<td><div style="padding:12px;font-variant-numeric:tabular-nums">{{t.dep}}</div></td>
+<td><div style="padding:12px"><span style="font-size:11px;font-weight:800;padding:3px 7px;border-radius:4px;background:{{t.bandBg}};color:{{t.bandFg}}">{{t.band}}</span></div></td>
+<td><div style="padding:12px;color:#93A3AB">{{t.check}}</div></td>
+<td><div style="padding:12px;font-weight:700;color:{{t.stCol}}">{{t.status}}</div></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</div>
+
+<div style="flex:1 1 320px;min-width:0;background:#121A1F;border:1px solid #22303A;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px">
+<div><h2 style="margin:0;font-size:16px">Best departure window</h2><p style="margin:4px 0 0;font-size:12px;color:#93A3AB">Abuja–Kaduna · reported incidents by time of day, last 30 days</p></div>
+<div style="display:flex;align-items:flex-end;gap:6px;height:130px;border-bottom:1px solid #22303A">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%"><div style="width:100%;height:30%;background:#FF9A4D;border-radius:4px 4px 0 0"></div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%"><div style="width:100%;height:12%;background:#35C6CE;border-radius:4px 4px 0 0"></div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%"><div style="width:100%;height:10%;background:#35C6CE;border-radius:4px 4px 0 0"></div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%"><div style="width:100%;height:22%;background:#35C6CE;border-radius:4px 4px 0 0"></div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%"><div style="width:100%;height:48%;background:#FF9A4D;border-radius:4px 4px 0 0"></div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%"><div style="width:100%;height:85%;background:#FF6B6B;border-radius:4px 4px 0 0"></div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%"><div style="width:100%;height:100%;background:#FF6B6B;border-radius:4px 4px 0 0"></div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%"><div style="width:100%;height:64%;background:#FF6B6B;border-radius:4px 4px 0 0"></div></div>
+</div>
+<div style="display:flex;gap:6px;font-size:10px;color:#93A3AB;font-weight:700;text-align:center"><span style="flex:1">00</span><span style="flex:1">03</span><span style="flex:1">06</span><span style="flex:1">09</span><span style="flex:1">12</span><span style="flex:1">15</span><span style="flex:1">18</span><span style="flex:1">21</span></div>
+<p style="margin:0;font-size:13px;line-height:19px;background:#0D3A40;border-radius:10px;padding:10px 12px">Fewest reports between <b>06:00 and 11:00</b>. Based only on reported incidents. No reports does not mean safe.</p>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1310}}'>
+const VEH = [
+  { id: 'KD-114', x: 300, y: 340, near: true }, { id: 'AB-207', x: 268, y: 416 },
+  { id: 'KN-031', x: 376, y: 140 }, { id: 'KD-090', x: 330, y: 255 },
+  { id: 'LK-015', x: 252, y: 462 }, { id: 'BG-002', x: 312, y: 226 }
+];
+const TRIPS = [
+  { id: 'KD-114', route: 'Abuja → Kaduna', dep: '17:30', band: 'HIGH', check: 'Due 20:15', status: 'Near a report', st: 'critical' },
+  { id: 'AB-207', route: 'Kaduna → Abuja', dep: '16:10', band: 'HIGH', check: 'Jere, 18:31', status: 'Moving', st: 'ok' },
+  { id: 'KN-031', route: 'Kaduna → Kano', dep: '17:05', band: 'ELEVATED', check: 'Zaria, 18:40', status: 'Moving', st: 'ok' },
+  { id: 'BG-002', route: 'Kaduna → Birnin Gwari', dep: '19:30', band: 'AVOID', check: 'Not started', status: 'Review departure', st: 'caution' },
+  { id: 'KD-090', route: 'Kaduna depot', dep: 'Tomorrow 07:00', band: 'LOW REPORTED', check: 'Not started', status: 'Scheduled', st: 'ok' },
+  { id: 'LK-015', route: 'Abuja → Lokoja', dep: '15:45', band: 'LOW REPORTED', check: 'Gegu, 18:12', status: 'Moving', st: 'ok' }
+];
+const BAND = { 'HIGH': ['#3A1517', '#FF6B6B'], 'AVOID': ['#3A1517', '#FF6B6B'], 'ELEVATED': ['#3A2312', '#FF9A4D'], 'LOW REPORTED': ['#1A2228', '#E9F1F2'] };
+const STC = { critical: '#FF6B6B', caution: '#FF9A4D', ok: '#93A3AB' };
+class Component extends DCLogic {
+  constructor(...a) { super(...a); this.state = { sel: 'KD-114', done: {} }; }
+  mark(k, text) { this.setState(s => ({ done: { ...s.done, [k]: text } })); }
+  renderVals() {
+    const d = this.state.done, sel = this.state.sel;
+    const veh = VEH.map(v => ({ id: v.id, x: (v.x / 640 * 100).toFixed(2), y: ((v.y - 40) / 440 * 100).toFixed(2),
+      dot: v.near && !d.a1 ? '#FF6B6B' : '#35C6CE', bd: v.id === sel ? '#35C6CE' : '#22303A',
+      label: 'Vehicle ' + v.id, pick: () => this.setState({ sel: v.id }) }));
+    const A = [
+      { k: 'a1', kind: 'SECURITY · LIKELY', col: '#FF6B6B', bg: '#3A1517', bd: '#5A2426', ago: '6 min ago',
+        title: 'KD-114 is 6 km from a kidnapping report', body: 'Abuja–Kaduna, km 74. 3 people confirmed. Suggested: hold at Jere and wait for an update, or turn back.',
+        actLabel: 'Tell driver to hold', ackLabel: 'Call driver', doneText: 'Hold instruction sent to driver at 18:49.' },
+      { k: 'a2', kind: 'DEPARTURE · CAUTION', col: '#FF9A4D', bg: '#121A1F', bd: '#22303A', ago: '12 min ago',
+        title: 'BG-002 leaves at 19:30 on a road rated Avoid', body: 'Kaduna–Birnin Gwari has 3 security reports in 6 hours. Next lower-report window: tomorrow 07:00 to 10:00.',
+        actLabel: 'Move to 07:00', ackLabel: 'Keep 19:30', doneText: 'Departure moved to tomorrow 07:00.' },
+      { k: 'a3', kind: 'CHECK-IN', col: '#9DB0FF', bg: '#121A1F', bd: '#22303A', ago: '18 min ago',
+        title: 'AB-207 passed Jere and checked in', body: 'Next check-in due at Abuja, 19:40. Family contact will be alerted if it is missed.',
+        actLabel: 'View trip', ackLabel: 'Dismiss', doneText: 'Noted.' }
+    ];
+    const alerts = A.map(a => ({ ...a, open: !d[a.k], done: !!d[a.k], doneText: d[a.k] || '', op: d[a.k] ? '0.75' : '1',
+      act: () => this.mark(a.k, a.doneText), ack: () => this.mark(a.k, a.k === 'a2' ? 'Kept at 19:30. Logged for your insurer.' : 'Noted.') }));
+    const trips = TRIPS.map(t => {
+      let status = t.status, st = t.st;
+      if (t.id === 'KD-114' && d.a1) { status = 'Holding at Jere'; st = 'caution'; }
+      if (t.id === 'BG-002' && d.a2 && d.a2.indexOf('moved') > -1) { status = 'Moved to 07:00'; st = 'ok'; }
+      return { id: t.id, route: t.route, dep: t.dep, band: t.band, bandBg: BAND[t.band][0], bandFg: BAND[t.band][1], check: t.check,
+        status, stCol: STC[st], bg: t.id === sel ? '#0D3A40' : 'transparent', edge: t.id === sel ? 'inset 3px 0 0 #35C6CE' : 'none',
+        pick: () => this.setState({ sel: t.id }) };
+    });
+    return { veh, alerts, trips, nNear: d.a1 ? 0 : 1, nHeld: (d.a1 ? 1 : 0) + (d.a2 && d.a2.indexOf('moved') > -1 ? 1 : 0) };
+  }
+}
+</script>
+</body>
+</html>

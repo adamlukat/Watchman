@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watchman Traffic Enforcement</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Michroma&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0F12}
+a{color:#35C6CE}a:hover{color:#7FD3EA}
+.eb{font-family:Michroma,sans-serif;font-size:10px;line-height:14px;letter-spacing:.16em;text-transform:uppercase;color:#93A3AB;margin:0}
+.rt{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13px}
+.rt th{font-weight:700;color:#93A3AB;text-align:left;padding:9px 12px;border-bottom:1px solid #22303A;font-size:12px}
+.rt td{padding:10px 12px;border-bottom:1px solid #22303A;vertical-align:top}
+.rt tbody tr:last-child td,.rt tbody tr:last-child th{border-bottom:0}
+button:focus-visible,a:focus-visible{outline:2px solid #35C6CE;outline-offset:2px}
+</style>
+</helmet>
+<div style="font-family:Manrope,Arial,sans-serif;color:#E9F1F2;background:#0A0F12;min-height:100vh;display:flex;flex-direction:column">
+
+<header style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;padding:14px 24px;border-bottom:1px solid #22303A;background:#121A1F">
+<div style="display:flex;align-items:center;gap:12px">
+<svg width="34" height="18" viewBox="0 0 40 22" aria-hidden="true"><circle cx="10" cy="11" r="7.5" fill="none" stroke="#35C6CE" stroke-width="5"></circle><circle cx="30" cy="11" r="7.5" fill="none" stroke="#35C6CE" stroke-width="5"></circle><rect x="16" y="8" width="8" height="6" rx="2" fill="#35C6CE"></rect></svg>
+<span style="font-family:Michroma,sans-serif;font-size:14px;letter-spacing:.13em">WATCHMAN</span>
+<span style="font-size:14px;font-weight:700;color:#93A3AB;border-left:1px solid #22303A;padding-left:12px">Traffic enforcement</span>
+</div>
+<nav aria-label="Enforcement" style="display:flex;flex-wrap:wrap;gap:4px">
+<a href="#e" style="text-decoration:none;color:#061316;background:#35C6CE;font-size:13px;font-weight:800;padding:8px 12px;border-radius:10px">Violations</a>
+<a href="#e" style="text-decoration:none;color:#93A3AB;font-size:13px;font-weight:700;padding:8px 12px">Repeat offenders</a>
+<a href="#e" style="text-decoration:none;color:#93A3AB;font-size:13px;font-weight:700;padding:8px 12px">Fine schedules</a>
+<a href="#e" style="text-decoration:none;color:#93A3AB;font-size:13px;font-weight:700;padding:8px 12px">Cameras</a>
+</nav>
+<div style="margin-left:auto;display:flex;align-items:center;gap:12px;font-size:12px;color:#93A3AB">
+<span style="background:#0D3A40;color:#E9F1F2;font-weight:700;padding:5px 9px;border-radius:4px">Sample data</span>
+<span>Agency view · officer login required to issue tickets</span>
+</div>
+</header>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:#22303A;border-bottom:1px solid #22303A">
+<div style="background:#0A0F12;padding:14px 24px"><p class="eb">Detected today</p><p style="margin:4px 0 0;font-size:26px;font-weight:700">214</p></div>
+<div style="background:#0A0F12;padding:14px 24px"><p class="eb">Awaiting officer</p><p style="margin:4px 0 0;font-size:26px;font-weight:700;font-variant-numeric:tabular-nums">{{nWaiting}}</p></div>
+<div style="background:#0A0F12;padding:14px 24px"><p class="eb">Tickets issued</p><p style="margin:4px 0 0;font-size:26px;font-weight:700;font-variant-numeric:tabular-nums">{{nIssued}}</p></div>
+<div style="background:#0A0F12;padding:14px 24px"><p class="eb">Fines issued, today</p><p style="margin:4px 0 0;font-size:26px;font-weight:700;font-variant-numeric:tabular-nums">{{fineTotal}}</p></div>
+<div style="background:#0A0F12;padding:14px 24px"><p class="eb">Referred to court</p><p style="margin:4px 0 0;font-size:26px;font-weight:700;font-variant-numeric:tabular-nums">{{nCourt}}</p></div>
+</div>
+
+<main id="e" style="flex:1;display:flex;flex-wrap:wrap;align-items:stretch">
+<section aria-label="Violations" style="flex:1 1 340px;min-width:0;border-right:1px solid #22303A;display:flex;flex-direction:column">
+<div style="padding:16px 18px 10px;display:flex;align-items:center;justify-content:space-between"><h2 style="margin:0;font-size:16px">Detected violations</h2><span style="font-size:12px;color:#93A3AB">Newest first</span></div>
+<sc-for list="{{list}}" as="v" hint-placeholder-count="5">
+<button type="button" onClick="{{v.pick}}" style="display:flex;gap:12px;text-align:left;width:100%;padding:14px 18px;border:0;border-top:1px solid #22303A;background:{{v.bg}};box-shadow:{{v.edge}};color:#E9F1F2;cursor:pointer;font:inherit">
+<span style="display:flex;flex-direction:column;gap:3px;min-width:0;flex:1">
+<span style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:14px">{{v.offence}}</b><span style="font-size:12px;color:#93A3AB;white-space:nowrap">{{v.time}}</span></span>
+<span style="font-size:12px;color:#93A3AB">{{v.where}}</span>
+<span style="display:flex;flex-wrap:wrap;gap:6px;margin-top:3px"><span style="font-size:11px;font-weight:700;padding:2px 6px;border-radius:4px;background:#1A2228">{{v.source}}</span><span style="font-size:11px;font-weight:700;padding:2px 6px;border-radius:4px;background:#1A2228">{{v.juris}}</span><span style="font-size:11px;font-weight:800;padding:2px 6px;border-radius:4px;background:{{v.stBg}};color:{{v.stFg}}">{{v.status}}</span></span>
+</span>
+</button>
+</sc-for>
+</section>
+
+<section aria-label="Violation detail" style="flex:999 1 560px;min-width:0;padding:20px 24px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-start">
+<div><p class="eb">{{sel.juris}} · {{sel.source}}</p><h2 style="margin:6px 0 4px;font-size:24px">{{sel.offence}}</h2><p style="margin:0;font-size:14px;color:#93A3AB">{{sel.where}} · {{sel.time}}</p></div>
+<div style="background:#121A1F;border:1px solid #22303A;border-radius:10px;padding:10px 14px;text-align:right"><p class="eb">Vehicle</p><p style="margin:4px 0 0;font-size:18px;font-weight:800;font-family:Michroma,sans-serif;letter-spacing:.06em">{{sel.plate}}</p><p style="margin:2px 0 0;font-size:12px;color:#93A3AB">{{sel.history}}</p></div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:stretch">
+<div style="flex:1 1 300px;min-width:0;background:#121A1F;border:1px solid #22303A;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px">
+<p class="eb">Evidence</p>
+<div style="width:100%;aspect-ratio:16 / 9;background:#0E1519;border:1px dashed #22303A;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#93A3AB;font-size:13px">{{sel.slot}}</div>
+<sc-for list="{{sel.ev}}" as="e" hint-placeholder-count="3">
+<div style="display:flex;gap:10px;font-size:13px;line-height:19px"><span style="width:6px;height:6px;border-radius:50%;background:#35C6CE;margin-top:7px;flex:none"></span><span>{{e}}</span></div>
+</sc-for>
+</div>
+
+<div style="flex:1 1 300px;min-width:0;background:#121A1F;border:1px solid #22303A;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px">
+<p class="eb">Fine calculation</p>
+<div style="display:flex;flex-direction:column;gap:8px;font-size:14px">
+<div style="display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #22303A;padding-bottom:8px"><span style="color:#93A3AB">Schedule</span><b style="text-align:right">{{sel.schedule}}</b></div>
+<div style="display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #22303A;padding-bottom:8px"><span style="color:#93A3AB">Offence code</span><b style="text-align:right">{{sel.code}}</b></div>
+<div style="display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #22303A;padding-bottom:8px"><span style="color:#93A3AB">Penalty points</span><b style="text-align:right">{{sel.points}}</b></div>
+<div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><span style="color:#93A3AB">Fine</span><b style="font-size:26px;color:{{sel.fineCol}};text-align:right">{{sel.fine}}</b></div>
+</div>
+<p style="margin:0;font-size:12px;line-height:17px;border-radius:10px;padding:10px 12px;background:{{sel.noteBg}};color:{{sel.noteFg}}">{{sel.note}}</p>
+</div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<button type="button" onClick="{{issue}}" style="min-height:46px;padding:0 18px;border:0;border-radius:10px;background:#35C6CE;color:#061316;font:inherit;font-weight:800;font-size:14px;cursor:pointer">{{issueLabel}}</button>
+<button type="button" onClick="{{court}}" style="min-height:46px;padding:0 18px;border:1px solid #22303A;border-radius:10px;background:#121A1F;color:#E9F1F2;font:inherit;font-weight:700;font-size:14px;cursor:pointer">Refer to mobile court</button>
+<button type="button" onClick="{{dismiss}}" style="min-height:46px;padding:0 18px;border:1px solid #22303A;border-radius:10px;background:#121A1F;color:#93A3AB;font:inherit;font-weight:700;font-size:14px;cursor:pointer">Dismiss, weak evidence</button>
+</div>
+<p style="margin:-6px 0 0;font-size:12px;color:#93A3AB">Watchman works out the amount. Only an authorised officer can issue a ticket, and every decision is logged.</p>
+
+<div style="background:#121A1F;border:1px solid #22303A;border-radius:18px;padding:6px 8px">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px 4px;gap:8px;flex-wrap:wrap"><h3 style="margin:0;font-size:15px">Fine schedules in use</h3><span style="font-size:12px;color:#FF9A4D;font-weight:700">Confirm every amount with the agency before launch</span></div>
+<div style="overflow-x:auto">
+<table class="rt" style="width:100%;min-width:640px">
+<thead><tr><th scope="col" style="width:22%">Offence</th><th scope="col" style="width:26%">FRSC (federal roads)</th><th scope="col" style="width:26%">Lagos (LASTMA)</th><th scope="col" style="width:26%">FCT (DRTS)</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align:left;color:#E9F1F2;font-weight:800;padding:10px 12px;border-bottom:1px solid #22303A">Running a red light</th><td>₦2,000 · 2 points<br><span style="color:#93A3AB;font-size:12px">Light/sign violation</span></td><td>₦20,000<br><span style="color:#93A3AB;font-size:12px">2025 state announcement</span></td><td>Amount to confirm<br><span style="color:#93A3AB;font-size:12px">Reg. 18, Nos. 172–173 · vehicle impounded</span></td></tr>
+<tr><th scope="row" style="text-align:left;color:#E9F1F2;font-weight:800;padding:10px 12px;border-bottom:1px solid #22303A">Driving against traffic</th><td>₦5,000 · 5 points<br><span style="color:#93A3AB;font-size:12px">Route violation · points to confirm</span></td><td>No fine option<br><span style="color:#93A3AB;font-size:12px">Prosecution, vehicle forfeiture</span></td><td>Amount to confirm<br><span style="color:#93A3AB;font-size:12px">Impounded, mobile court</span></td></tr>
+<tr><th scope="row" style="text-align:left;color:#E9F1F2;font-weight:800;padding:10px 12px">Speeding</th><td>₦5,000 · 5 points</td><td>₦50,000</td><td>Amount to confirm</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1120}}'>
+const SCH = {
+  frsc_red: { schedule: 'FRSC national schedule', code: 'LSV · light/sign violation', points: '2', fine: 2000 },
+  frsc_route: { schedule: 'FRSC national schedule', code: 'RTV · route violation', points: '5 (confirm)', fine: 5000 },
+  frsc_speed: { schedule: 'FRSC national schedule', code: 'SLV · speed limit violation', points: '5', fine: 5000 },
+  lag_red: { schedule: 'Lagos State traffic law', code: 'Red light violation', points: 'Not used', fine: 20000 },
+  lag_oneway: { schedule: 'Lagos State Transport Sector Reform Law 2018', code: 'Driving against traffic', points: 'Not used', fine: null, court: true,
+    note: 'No fine option. First offence carries a jail term and forfeiture of the vehicle. Refer to LASTMA and the court.' },
+  fct_red: { schedule: 'FCT Road Transport Regulations 2023', code: 'Reg. 18 · red light', points: 'Not used', fine: null,
+    note: 'Amount not yet confirmed with DRTS. Vehicle is impounded and the case goes to the mobile court.' }
+};
+const V = [
+  { id: 1, offence: 'Ran a red light', where: 'Allen Avenue junction, Ikeja, Lagos', time: '18:41', source: 'Agency camera', juris: 'Lagos', plate: 'LND-482XA', history: '2nd offence in 90 days', s: 'lag_red', st: 'waiting', slot: 'Camera frame: plate read 97%',
+    ev: ['Signal had been red for 2.4 s when the vehicle crossed the stop line.', 'Plate read by camera, 97% confidence, checked by an officer.', 'Speed through junction: 38 km/h.'] },
+  { id: 2, offence: 'Drove against traffic', where: 'Lekki–Epe Expressway, Lagos', time: '18:36', source: 'Agency camera', juris: 'Lagos', plate: 'KJA-913BC', history: 'No earlier offences', s: 'lag_oneway', st: 'waiting', slot: 'Camera clip: 14 s',
+    ev: ['Vehicle travelled 600 m against the marked direction.', 'Two cameras recorded it, 40 s apart.'] },
+  { id: 3, offence: 'Ran a red light', where: 'Shehu Shagari Way junction, Abuja', time: '18:22', source: 'App · Driver mode', juris: 'FCT', plate: 'ABJ-221KD', history: 'Driver opted in to Driver mode', s: 'fct_red', st: 'waiting', slot: 'GPS trace over junction',
+    ev: ['Phone GPS crossed the stop line 3.1 s after the signal turned red.', 'Signal timing from the FCT traffic control centre.', 'The driver has 7 days to contest in the app.'] },
+  { id: 4, offence: 'Speeding: 128 km/h in a 100 zone', where: 'Abuja–Kaduna Expressway, km 52', time: '17:58', source: 'Fleet telematics', juris: 'FRSC', plate: 'KD-114 (fleet bus)', history: '1st offence', s: 'frsc_speed', st: 'waiting', slot: 'Speed trace',
+    ev: ['Tracker logged over 120 km/h for 4 minutes.', 'Shared under the fleet operator\u2019s data agreement.'] },
+  { id: 5, offence: 'Drove against traffic', where: 'Kaduna–Kano road, km 12', time: '17:40', source: 'App · Driver mode', juris: 'FRSC', plate: 'KAN-077TR', history: '1st offence', s: 'frsc_route', st: 'issued', slot: 'GPS trace',
+    ev: ['Phone GPS moved 1.2 km against the carriageway direction.'] }
+];
+const ST = { waiting: ['AWAITING OFFICER', '#1A2228', '#E9F1F2'], issued: ['TICKET ISSUED', '#0D3A40', '#7FE3EA'], court: ['REFERRED TO COURT', '#3A2312', '#FF9A4D'], dismissed: ['DISMISSED', '#1A2228', '#93A3AB'] };
+const naira = n => '\u20A6' + n.toLocaleString('en-NG');
+class Component extends DCLogic {
+  constructor(...a) { super(...a); this.state = { sel: 1, st: {} }; }
+  stOf(v) { return this.state.st[v.id] || v.st; }
+  set(x) { this.setState(s => ({ st: { ...s.st, [s.sel]: x } })); }
+  renderVals() {
+    const v = V.find(x => x.id === this.state.sel), sc = SCH[v.s];
+    const list = V.map(x => { const t = ST[this.stOf(x)], on = x.id === this.state.sel;
+      return { offence: x.offence, where: x.where, time: x.time, source: x.source, juris: x.juris, status: t[0], stBg: t[1], stFg: t[2],
+        bg: on ? '#121A1F' : '#0A0F12', edge: on ? 'inset 3px 0 0 #35C6CE' : 'none', pick: () => this.setState({ sel: x.id }) }; });
+    const all = V.map(x => ({ x, s: this.stOf(x) }));
+    const total = all.filter(o => o.s === 'issued').reduce((n, o) => n + (SCH[o.x.s].fine || 0), 0);
+    return {
+      list,
+      nWaiting: all.filter(o => o.s === 'waiting').length, nIssued: all.filter(o => o.s === 'issued').length,
+      nCourt: all.filter(o => o.s === 'court').length, fineTotal: naira(total),
+      sel: { offence: v.offence, where: v.where, time: v.time, source: v.source, juris: v.juris, plate: v.plate, history: v.history, slot: v.slot, ev: v.ev,
+        schedule: sc.schedule, code: sc.code, points: sc.points,
+        fine: sc.fine ? naira(sc.fine) : (sc.court ? 'Court only' : 'To confirm'), fineCol: sc.fine ? '#E9F1F2' : '#FF9A4D',
+        note: sc.note || 'Amount taken from the official schedule for where the offence happened. The officer confirms before issuing.',
+        noteBg: sc.note ? '#3A2312' : '#0D3A40', noteFg: sc.note ? '#FFD3B0' : '#E9F1F2' },
+      issueLabel: sc.fine ? 'Send to officer to issue ' + naira(sc.fine) + ' ticket' : 'Send to officer',
+      issue: () => this.set(sc.fine ? 'issued' : 'court'), court: () => this.set('court'), dismiss: () => this.set('dismissed')
+    };
+  }
+}
+</script>
+</body>
+</html>

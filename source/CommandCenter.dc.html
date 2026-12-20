@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watchman Command Center</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Michroma&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0F12}
+a{color:#35C6CE}a:hover{color:#7FD3EA}
+.eb{font-family:Michroma,sans-serif;font-size:10px;line-height:14px;letter-spacing:.16em;text-transform:uppercase;color:#93A3AB;margin:0}
+.ct{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13px}
+.ct th{font-weight:700;color:#93A3AB;text-align:left;padding:8px 10px;border-bottom:1px solid #22303A;font-size:12px}
+.ct td{padding:9px 10px;border-bottom:1px solid #22303A}
+.ct tbody tr:last-child td{border-bottom:0}
+button:focus-visible,a:focus-visible{outline:2px solid #35C6CE;outline-offset:2px}
+@keyframes pulse{from{transform:scale(.6);opacity:.9}to{transform:scale(2.4);opacity:0}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="font-family:Manrope,Arial,sans-serif;color:#E9F1F2;background:#0A0F12;min-height:100vh;display:flex;flex-direction:column">
+
+<header style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;padding:14px 24px;border-bottom:1px solid #22303A;background:#121A1F">
+<div style="display:flex;align-items:center;gap:12px">
+<svg width="34" height="18" viewBox="0 0 40 22" aria-hidden="true"><circle cx="10" cy="11" r="7.5" fill="none" stroke="#35C6CE" stroke-width="5"></circle><circle cx="30" cy="11" r="7.5" fill="none" stroke="#35C6CE" stroke-width="5"></circle><rect x="16" y="8" width="8" height="6" rx="2" fill="#35C6CE"></rect></svg>
+<span style="font-family:Michroma,sans-serif;font-size:14px;letter-spacing:.13em">WATCHMAN</span>
+<span style="font-size:14px;font-weight:700;color:#93A3AB;border-left:1px solid #22303A;padding-left:12px">Command center</span>
+</div>
+<nav aria-label="Console" style="display:flex;flex-wrap:wrap;gap:4px">
+<a href="#q" style="text-decoration:none;color:#061316;background:#35C6CE;font-size:13px;font-weight:800;padding:8px 12px;border-radius:10px">Verification queue</a>
+<a href="#q" style="text-decoration:none;color:#93A3AB;font-size:13px;font-weight:700;padding:8px 12px">Live map</a>
+<a href="#q" style="text-decoration:none;color:#93A3AB;font-size:13px;font-weight:700;padding:8px 12px">News inbox</a>
+<a href="#q" style="text-decoration:none;color:#93A3AB;font-size:13px;font-weight:700;padding:8px 12px">Reporters</a>
+<a href="#q" style="text-decoration:none;color:#93A3AB;font-size:13px;font-weight:700;padding:8px 12px">Agencies</a>
+<a href="#q" style="text-decoration:none;color:#93A3AB;font-size:13px;font-weight:700;padding:8px 12px">Analytics</a>
+</nav>
+<div style="margin-left:auto;display:flex;align-items:center;gap:12px;font-size:12px;color:#93A3AB">
+<span style="background:#0D3A40;color:#E9F1F2;font-weight:700;padding:5px 9px;border-radius:4px">Sample data</span>
+<span>Abuja desk · night shift · 4 moderators</span>
+<span style="width:32px;height:32px;border-radius:50%;background:#1A2228;display:flex;align-items:center;justify-content:center;font-weight:800;color:#E9F1F2">AM</span>
+</div>
+</header>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:#22303A;border-bottom:1px solid #22303A">
+<div style="background:#0A0F12;padding:14px 24px"><p class="eb">Awaiting review</p><p style="margin:4px 0 0;font-size:26px;font-weight:700;font-variant-numeric:tabular-nums">{{nPending}}</p></div>
+<div style="background:#0A0F12;padding:14px 24px"><p class="eb">Live public pins</p><p style="margin:4px 0 0;font-size:26px;font-weight:700;font-variant-numeric:tabular-nums">{{nLive}}</p></div>
+<div style="background:#0A0F12;padding:14px 24px"><p class="eb">Median time to alert</p><p style="margin:4px 0 0;font-size:26px;font-weight:700">6 min</p></div>
+<div style="background:#0A0F12;padding:14px 24px"><p class="eb">False reports, 24 h</p><p style="margin:4px 0 0;font-size:26px;font-weight:700">4%</p></div>
+<div style="background:#0A0F12;padding:14px 24px"><p class="eb">Awaiting agency</p><p style="margin:4px 0 0;font-size:26px;font-weight:700;font-variant-numeric:tabular-nums">{{nAgency}}</p></div>
+</div>
+
+<main id="q" style="flex:1;display:flex;flex-wrap:wrap;align-items:stretch">
+
+<section aria-label="Verification queue" style="flex:1 1 320px;min-width:0;max-width:100%;border-right:1px solid #22303A;display:flex;flex-direction:column">
+<div style="padding:16px 18px 10px;display:flex;align-items:center;justify-content:space-between"><h2 style="margin:0;font-size:16px">Queue</h2><span style="font-size:12px;color:#93A3AB">Newest first · all sources</span></div>
+<sc-for list="{{queue}}" as="q" hint-placeholder-count="6">
+<button type="button" onClick="{{q.pick}}" style="display:flex;gap:12px;text-align:left;width:100%;padding:14px 18px;border:0;border-top:1px solid #22303A;background:{{q.bg}};box-shadow:{{q.edge}};color:#E9F1F2;cursor:pointer;font:inherit">
+<span style="width:12px;height:12px;border-radius:50%;background:{{q.col}};margin-top:4px;flex:none"></span>
+<span style="display:flex;flex-direction:column;gap:3px;min-width:0;flex:1">
+<span style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:14px">{{q.title}}</b><span style="font-size:12px;color:#93A3AB;white-space:nowrap">{{q.ago}}</span></span>
+<span style="font-size:12px;color:#93A3AB">{{q.where}}</span>
+<span style="display:flex;flex-wrap:wrap;gap:6px;margin-top:3px"><span style="font-size:11px;font-weight:700;padding:2px 6px;border-radius:4px;background:#1A2228;color:#E9F1F2">{{q.source}}</span><span style="font-size:11px;font-weight:800;padding:2px 6px;border-radius:4px;background:{{q.stBg}};color:{{q.stFg}}">{{q.status}}</span></span>
+</span>
+</button>
+</sc-for>
+</section>
+
+<section aria-label="Map" style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:14px;padding:16px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+<h2 style="margin:0;font-size:16px">Northern corridors</h2>
+<div style="display:flex;gap:6px;font-size:12px;font-weight:700">
+<span style="padding:6px 10px;border-radius:999px;border:1px solid #35C6CE">Queue</span>
+<span style="padding:6px 10px;border-radius:999px;border:1px solid #35C6CE">Public pins</span>
+<span style="padding:6px 10px;border-radius:999px;border:1px solid #22303A;color:#93A3AB">Heat, 7 days</span>
+</div>
+</div>
+<div style="position:relative;width:100%;aspect-ratio:640 / 460;background:#0E1519;border:1px solid #22303A;border-radius:18px;overflow:hidden">
+<svg viewBox="0 30 640 460" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">
+<defs><pattern id="cg" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#121A1F" stroke-width="1"></path></pattern></defs>
+<rect y="30" width="640" height="460" fill="url(#cg)"></rect>
+<polyline points="420,50 395,110 360,170 345,205 330,240 318,285 300,330 286,372 260,430 245,480 230,535" fill="none" stroke="#22303A" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"></polyline>
+<polyline points="330,240 280,228 230,215 170,200 110,190" fill="none" stroke="#22303A" stroke-width="6" stroke-linecap="round"></polyline>
+<polyline points="330,240 360,275 400,330 440,380" fill="none" stroke="#22303A" stroke-width="6" stroke-linecap="round"></polyline>
+<polyline points="260,430 330,445 420,450" fill="none" stroke="#22303A" stroke-width="5" stroke-linecap="round"></polyline>
+<g fill="#E9F1F2"><circle cx="420" cy="50" r="5"></circle><circle cx="360" cy="170" r="4"></circle><circle cx="330" cy="240" r="6"></circle><circle cx="170" cy="200" r="4"></circle><circle cx="400" cy="330" r="4"></circle><circle cx="260" cy="430" r="6"></circle></g>
+<g fill="#93A3AB" font-family="Manrope, Arial, sans-serif" font-size="13" font-weight="700"><text x="434" y="56">Kano</text><text x="374" y="175">Zaria</text><text x="344" y="236">Kaduna</text><text x="130" y="186">Birnin Gwari</text><text x="414" y="334">Kachia</text><text x="198" y="436">Abuja</text></g>
+<g opacity=".55"><circle cx="301" cy="333" r="5" fill="#FF6B6B"></circle><circle cx="240" cy="470" r="5" fill="#9DB0FF"></circle><circle cx="352" cy="190" r="5" fill="#FF9A4D"></circle><circle cx="205" cy="208" r="5" fill="#FF6B6B"></circle><circle cx="330" cy="447" r="5" fill="#9DB0FF"></circle></g>
+</svg>
+<sc-for list="{{pins}}" as="p" hint-placeholder-count="6">
+<button type="button" onClick="{{p.pick}}" aria-label="{{p.label}}" style="position:absolute;left:{{p.x}}%;top:{{p.y}}%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;padding:0;cursor:pointer;background:{{p.col}};opacity:{{p.op}};border:3px solid #0A0F12;box-shadow:{{p.ring}}"></button>
+</sc-for>
+<div style="position:absolute;left:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:10px;background:rgba(18,26,31,.92);border:1px solid #22303A;border-radius:10px;padding:8px 12px;font-size:11px;font-weight:700;color:#93A3AB">
+<span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#FF6B6B"></span>Security</span>
+<span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#FF9A4D"></span>Caution</span>
+<span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#9DB0FF"></span>Obstruction</span>
+<span>Small dots: already public</span>
+</div>
+</div>
+<div style="background:#121A1F;border:1px solid #22303A;border-radius:18px;padding:6px 8px">
+<table class="ct" style="width:100%">
+<thead><tr><th scope="col" style="width:34%">Corridor</th><th scope="col" style="width:16%">Reports, 6 h</th><th scope="col" style="width:24%">Route band</th><th scope="col" style="width:26%">Last report</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align:left;font-weight:700;color:#E9F1F2;padding:9px 10px;border-bottom:1px solid #22303A">Abuja–Kaduna</th><td style="font-variant-numeric:tabular-nums">6</td><td><span style="font-size:11px;font-weight:800;padding:3px 7px;border-radius:4px;background:#3A1517;color:#FF6B6B">HIGH</span></td><td style="color:#93A3AB">6 min ago</td></tr>
+<tr><th scope="row" style="text-align:left;font-weight:700;color:#E9F1F2;padding:9px 10px;border-bottom:1px solid #22303A">Kaduna–Birnin Gwari</th><td style="font-variant-numeric:tabular-nums">3</td><td><span style="font-size:11px;font-weight:800;padding:3px 7px;border-radius:4px;background:#3A1517;color:#FF6B6B">AVOID</span></td><td style="color:#93A3AB">11 min ago</td></tr>
+<tr><th scope="row" style="text-align:left;font-weight:700;color:#E9F1F2;padding:9px 10px;border-bottom:1px solid #22303A">Kaduna–Kano</th><td style="font-variant-numeric:tabular-nums">2</td><td><span style="font-size:11px;font-weight:800;padding:3px 7px;border-radius:4px;background:#3A2312;color:#FF9A4D">ELEVATED</span></td><td style="color:#93A3AB">22 min ago</td></tr>
+<tr><th scope="row" style="text-align:left;font-weight:700;color:#E9F1F2;padding:9px 10px;border-bottom:0">Abuja–Lokoja</th><td style="font-variant-numeric:tabular-nums">1</td><td><span style="font-size:11px;font-weight:800;padding:3px 7px;border-radius:4px;background:#1A2228;color:#E9F1F2">LOW REPORTED</span></td><td style="color:#93A3AB">2 h ago</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section aria-label="Report detail" style="flex:1 1 340px;min-width:0;border-left:1px solid #22303A;background:#121A1F;padding:20px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;align-items:center;gap:8px"><span style="width:12px;height:12px;border-radius:50%;background:{{sel.col}}"></span><span class="eb">{{sel.cat}}</span><span style="margin-left:auto;font-size:11px;font-weight:800;padding:3px 7px;border-radius:4px;background:{{sel.stBg}};color:{{sel.stFg}}">{{sel.status}}</span></div>
+<h2 style="margin:0;font-size:22px;line-height:28px">{{sel.title}}</h2>
+<p style="margin:0;font-size:13px;color:#93A3AB">{{sel.where}} · first reported {{sel.ago}}</p>
+</div>
+<div style="background:#0A0F12;border:1px solid #22303A;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px">
+<p class="eb">Evidence</p>
+<sc-for list="{{sel.ev}}" as="e" hint-placeholder-count="3">
+<div style="display:flex;gap:10px;font-size:13px;line-height:19px"><span style="color:#93A3AB;font-variant-numeric:tabular-nums;min-width:38px">{{e.t}}</span><span>{{e.x}}</span></div>
+</sc-for>
+</div>
+<div style="border-radius:10px;padding:12px 14px;background:{{sel.ruleBg}};font-size:13px;line-height:19px"><b>{{sel.ruleHead}}</b> {{sel.rule}}</div>
+<sc-if value="{{sel.warn}}" hint-placeholder-val="{{ false }}">
+<div style="border-radius:10px;padding:12px 14px;background:#3A2312;color:#FFD3B0;font-size:13px;line-height:19px"><b style="color:#FF9A4D">Check before approving.</b> {{sel.warnText}}</div>
+</sc-if>
+<div style="display:flex;flex-direction:column;gap:8px">
+<button type="button" onClick="{{approve}}" style="min-height:44px;border:0;border-radius:10px;background:#35C6CE;color:#061316;font:inherit;font-weight:800;font-size:14px;cursor:pointer">Publish as Likely</button>
+<button type="button" onClick="{{askAgency}}" style="min-height:44px;border:1px solid #22303A;border-radius:10px;background:#0A0F12;color:#E9F1F2;font:inherit;font-weight:700;font-size:14px;cursor:pointer">Request FRSC confirmation</button>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<button type="button" onClick="{{merge}}" style="min-height:44px;border:1px solid #22303A;border-radius:10px;background:#0A0F12;color:#E9F1F2;font:inherit;font-weight:700;font-size:13px;cursor:pointer">Merge with nearby</button>
+<button type="button" onClick="{{reject}}" style="min-height:44px;border:1px solid #5A2426;border-radius:10px;background:#0A0F12;color:#FF6B6B;font:inherit;font-weight:700;font-size:13px;cursor:pointer">Reject as false</button>
+</div>
+</div>
+<div style="border-top:1px solid #22303A;padding-top:14px;display:flex;flex-direction:column;gap:6px;font-size:12px;line-height:18px;color:#93A3AB">
+<span><b style="color:#E9F1F2">Public lifespan:</b> {{sel.life}}</span>
+<span><b style="color:#E9F1F2">Reporter:</b> identity hidden from the public and partners</span>
+<span><b style="color:#E9F1F2">Audit:</b> every action is logged with moderator and time</span>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":980}}'>
+const C = { critical: '#FF6B6B', caution: '#FF9A4D', info: '#9DB0FF' };
+const CAT = { critical: 'Security · critical', caution: 'Security · caution', info: 'Obstruction' };
+const ST = {
+  pending: ['PENDING', '#1A2228', '#E9F1F2'], likely: ['LIKELY · LIVE', '#0D3A40', '#7FE3EA'],
+  agency: ['AWAITING FRSC', '#1A2A4A', '#9DB0FF'], merged: ['MERGED', '#1A2228', '#93A3AB'],
+  rejected: ['REJECTED', '#3A1517', '#FF6B6B'], hidden: ['HIDDEN · SUSPECTED', '#1A2228', '#93A3AB']
+};
+const ITEMS = [
+  { id: 1, cat: 'critical', title: 'Kidnapping reported', where: 'Abuja–Kaduna, km 74', ago: '6 min ago', source: 'Trusted traveller · 94%', x: 292, y: 352, st: 'pending', met: true,
+    ev: [['18:42', 'Passenger report, trusted reporter (31 past reports, 94% accurate). Voice note attached.'], ['18:44', '11 vehicles U-turned within 2 km (app GPS anomaly).'], ['18:47', 'Second traveller report, 1.8 km away, independent device.']],
+    life: '6 h from approval, extended if re-confirmed' },
+  { id: 2, cat: 'caution', title: 'Illegal checkpoint', where: 'Kaduna–Birnin Gwari, km 31', ago: '11 min ago', source: 'Anonymous', x: 266, y: 226, st: 'pending', met: false,
+    ev: [['18:37', 'Anonymous report, no photo.']], life: '4 h from approval' },
+  { id: 3, cat: 'critical', title: 'Gunfire heard', where: 'Kaduna–Kachia, km 40', ago: '14 min ago', source: 'Fleet SOS · telematics', x: 362, y: 278, st: 'agency', met: true,
+    ev: [['18:34', 'Driver SOS pressed on partner bus. Vehicle stopped 9 min.'], ['18:39', 'Traveller report, 3 km north, independent device.']], life: '6 h from approval' },
+  { id: 4, cat: 'info', title: 'Vehicles stopping, cause unknown', where: 'Abuja–Lokoja, km 58', ago: '17 min ago', source: 'Movement anomaly', x: 246, y: 474, st: 'hidden', met: false,
+    ev: [['18:31', '14 vehicles stopped for over 8 min on a normally moving stretch.'], ['18:40', 'No traveller reports yet. Could be a crash.']], life: 'Not public until corroborated' },
+  { id: 5, cat: 'caution', title: 'Vehicles turning back', where: 'Kaduna–Kano, km 44', ago: '22 min ago', source: 'Traveller × 2', x: 352, y: 188, st: 'likely', met: true,
+    ev: [['18:26', 'Traveller report.'], ['18:29', 'Independent traveller report, 900 m away.']], life: '3 h 38 min left' },
+  { id: 6, cat: 'critical', title: 'Armed robbery', where: 'Kaduna–Kano, km 118', ago: '25 min ago', source: 'New account', x: 388, y: 124, st: 'pending', met: false,
+    ev: [['18:23', 'Report from an account created 4 minutes earlier.']], warn: 'Device location jumped 40 km in 2 minutes before this report. Possible spoofing.', life: '6 h from approval' },
+  { id: 7, cat: 'info', title: 'Flooding on the road', where: 'Abuja–Keffi, km 30', ago: '41 min ago', source: 'News monitoring', x: 330, y: 446, st: 'pending', met: false,
+    ev: [['18:07', 'Local news story extracted by machine reading. Place matched to km 30.']], life: 'Until cleared, or 24 h' }
+];
+class Component extends DCLogic {
+  constructor(...a) { super(...a); this.state = { sel: 1, st: {} }; }
+  stOf(it) { return this.state.st[it.id] || it.st; }
+  set(v) { this.setState(s => ({ st: { ...s.st, [s.sel]: v } })); }
+  renderVals() {
+    const sel = ITEMS.find(i => i.id === this.state.sel);
+    const queue = ITEMS.map(it => {
+      const st = ST[this.stOf(it)], on = it.id === this.state.sel;
+      return { title: it.title, where: it.where, ago: it.ago, source: it.source, col: C[it.cat],
+        status: st[0], stBg: st[1], stFg: st[2], bg: on ? '#121A1F' : '#0A0F12', edge: on ? 'inset 3px 0 0 #35C6CE' : 'none',
+        pick: () => this.setState({ sel: it.id }) };
+    });
+    const pins = ITEMS.filter(it => this.stOf(it) !== 'rejected' && this.stOf(it) !== 'merged').map(it => ({
+      x: (it.x / 640 * 100).toFixed(2), y: ((it.y - 30) / 460 * 100).toFixed(2), col: C[it.cat],
+      op: this.stOf(it) === 'hidden' ? '0.45' : '1', ring: it.id === this.state.sel ? '0 0 0 3px #35C6CE' : 'none',
+      label: it.title + ', ' + it.where, pick: () => this.setState({ sel: it.id }) }));
+    const st = ST[this.stOf(sel)];
+    const all = ITEMS.map(i => this.stOf(i));
+    return {
+      queue, pins,
+      nPending: all.filter(s => s === 'pending' || s === 'hidden').length,
+      nLive: 23 + all.filter(s => s === 'likely').length,
+      nAgency: all.filter(s => s === 'agency').length,
+      sel: { title: sel.title, where: sel.where, ago: sel.ago, col: C[sel.cat], cat: CAT[sel.cat],
+        status: st[0], stBg: st[1], stFg: st[2], ev: sel.ev.map(e => ({ t: e[0], x: e[1] })),
+        ruleHead: sel.met ? 'Corroboration rule met.' : 'Not corroborated yet.',
+        rule: sel.met ? 'At least one trusted reporter or three independent signals within 5 km and 30 minutes.' : 'Needs one trusted reporter, or three independent signals within 5 km and 30 minutes, before it can go public.',
+        ruleBg: sel.met ? '#0D3A40' : '#1A2228', warn: !!sel.warn, warnText: sel.warn || '', life: sel.life },
+      approve: () => this.set('likely'), askAgency: () => this.set('agency'),
+      merge: () => this.set('merged'), reject: () => this.set('rejected')
+    };
+  }
+}
+</script>
+</body>
+</html>

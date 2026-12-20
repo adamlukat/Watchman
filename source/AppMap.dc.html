@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watchman app · Live map</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Michroma&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#35C6CE}a:hover{color:#7FD3EA}
+a:focus-visible,button:focus-visible{outline:2px solid #35C6CE;outline-offset:2px}
+.chips::-webkit-scrollbar{display:none}
+@keyframes pulse{from{transform:scale(.6);opacity:.9}to{transform:scale(2.4);opacity:0}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#0E1519;font-family:Manrope,Arial,sans-serif;color:#E9F1F2">
+<svg width="390" height="844" viewBox="0 0 390 844" aria-hidden="true" style="position:absolute;inset:0">
+<defs><pattern id="mg" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="#121A1F" stroke-width="1"></path></pattern></defs>
+<rect width="390" height="844" fill="url(#mg)"></rect>
+<path d="M-20 300 C80 320 140 330 390 280" stroke="#1A2228" stroke-width="6" fill="none"></path>
+<path d="M60 860 L120 520 L180 330 L250 120 L280 -20" stroke="#22303A" stroke-width="14" fill="none" stroke-linecap="round"></path>
+<path d="M250 120 L390 60" stroke="#1A2228" stroke-width="7" fill="none"></path>
+<path d="M120 520 L-20 600" stroke="#1A2228" stroke-width="6" fill="none"></path>
+<path d="M96 660 L120 520 L150 425" stroke="#35C6CE" stroke-width="6" fill="none" stroke-linecap="round"></path>
+<path d="M150 425 L180 330 L205 260" stroke="#FF9A4D" stroke-width="6" fill="none" stroke-linecap="round"></path>
+<path d="M205 260 L250 120 L270 40" stroke="#FF6B6B" stroke-width="6" fill="none" stroke-linecap="round"></path>
+<g fill="#93A3AB" font-family="Manrope, Arial, sans-serif" font-size="12" font-weight="700"><text x="196" y="430">Jere</text><text x="224" y="270">Katari</text><text x="270" y="146">Kaduna 82 km</text></g>
+</svg>
+
+<div style="position:absolute;left:16px;right:16px;top:16px;display:flex;gap:10px">
+<a href="AppTrip.dc.html" style="flex:1;display:flex;align-items:center;gap:10px;background:#121A1F;border:1px solid #22303A;border-radius:18px;padding:0 16px;height:52px;text-decoration:none;color:#93A3AB;font-size:15px;font-weight:600">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#93A3AB" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>Where are you going?</a>
+<a href="AppSOS.dc.html" aria-label="SOS" style="width:52px;height:52px;border-radius:18px;background:#3A1517;border:1px solid #5A2426;color:#FF6B6B;text-decoration:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px">SOS</a>
+</div>
+
+<div class="chips" style="position:absolute;left:16px;right:0;top:80px;display:flex;gap:8px;overflow-x:auto;padding-right:16px;scrollbar-width:none">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="4">
+<button type="button" onClick="{{c.toggle}}" aria-pressed="{{c.pressed}}" style="flex:none;display:flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;background:#121A1F;border:1px solid {{c.bd}};color:{{c.fg}};font:inherit;font-size:13px;font-weight:700;cursor:pointer"><span style="width:9px;height:9px;border-radius:50%;background:{{c.dot}}"></span>{{c.label}}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{show.critical}}" hint-placeholder-val="{{ true }}">
+<a href="AppAlert.dc.html" aria-label="Kidnapping reported near km 74, Likely" style="position:absolute;left:222px;top:168px;width:30px;height:30px;border-radius:50%;background:#FF6B6B;border:3px solid #0A0F12;display:flex;align-items:center;justify-content:center"><span style="position:absolute;inset:-3px;border-radius:50%;border:2px solid #FF6B6B;animation:pulse 2.4s ease-out infinite"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#061316" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 6v8M12 18h.01"></path></svg></a>
+</sc-if>
+<sc-if value="{{show.caution}}" hint-placeholder-val="{{ true }}">
+<a href="AppSuspected.dc.html" aria-label="Suspicious roadblock near Katari, Suspected, with checked live photo" style="position:absolute;left:184px;top:298px;width:30px;height:30px;border-radius:50%;background:#FF9A4D;border:3px solid #0A0F12;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#061316" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3"></circle></svg></a>
+</sc-if>
+<sc-if value="{{show.info}}" hint-placeholder-val="{{ true }}">
+<span role="img" aria-label="Broken-down truck near Jere" style="position:absolute;left:100px;top:470px;width:24px;height:24px;border-radius:50%;background:#9DB0FF;border:3px solid #0A0F12"></span>
+</sc-if>
+<span role="img" aria-label="Your location" style="position:absolute;left:139px;top:414px;width:22px;height:22px;border-radius:50%;background:#35C6CE;border:5px solid #0D3A40;box-sizing:border-box"></span>
+
+<a href="AppReport.dc.html" aria-label="Report an incident" style="position:absolute;right:20px;bottom:372px;width:64px;height:64px;border-radius:50%;background:#35C6CE;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.5)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#061316" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></a>
+
+<div style="position:absolute;left:0;right:0;bottom:78px;background:#121A1F;border-radius:18px 18px 0 0;border-top:1px solid #22303A;padding:10px 16px 16px;display:flex;flex-direction:column;gap:12px">
+<span style="width:40px;height:4px;border-radius:2px;background:#22303A;align-self:center"></span>
+<div style="display:flex;align-items:center;justify-content:space-between"><div><p style="margin:0;font-size:12px;color:#93A3AB;font-weight:700">Road ahead · Abuja–Kaduna</p><p style="margin:2px 0 0;font-size:20px;font-weight:800">High reported risk</p></div><span style="font-size:12px;font-weight:800;padding:5px 9px;border-radius:4px;background:#3A1517;color:#FF6B6B">HIGH</span></div>
+<a href="AppAlert.dc.html" style="display:flex;gap:10px;align-items:flex-start;background:#3A1517;border-radius:10px;padding:10px 12px;text-decoration:none;color:#E9F1F2"><span style="width:10px;height:10px;border-radius:50%;background:#FF6B6B;margin-top:5px;flex:none"></span><span style="font-size:14px;line-height:20px"><b>Kidnapping reported, km 74.</b> 40 min ago · Likely · 3 confirmed</span></a>
+<p style="margin:0;font-size:13px;line-height:19px;color:#93A3AB">38 vehicles passed Jere in the last hour, 4 stopped or turned back.</p>
+<p style="margin:0;font-size:11px;line-height:16px;color:#E9F1F2;background:#0D3A40;border-radius:8px;padding:8px 10px">Based only on reported incidents. No reports does not mean safe. Call 112 in an emergency.</p>
+</div>
+
+<nav aria-label="App" style="position:absolute;left:0;right:0;bottom:0;height:78px;background:#0A0F12;border-top:1px solid #22303A;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:16px;box-sizing:border-box">
+<a href="AppMap.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:#35C6CE;font-size:11px;font-weight:800"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"></path><path d="M9 3v15M15 6v15"></path></svg>Map</a>
+<a href="AppTrip.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:#93A3AB;font-size:11px;font-weight:700"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"></circle><circle cx="18" cy="5" r="2"></circle><path d="M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"></path></svg>Trips</a>
+<a href="AppAlert.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:#93A3AB;font-size:11px;font-weight:700"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10 21h4"></path></svg>Alerts</a>
+<a href="AppSOS.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:#93A3AB;font-size:11px;font-weight:700"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg>SOS</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const CH = [{ id: 'critical', label: 'Security', dot: '#FF6B6B' }, { id: 'caution', label: 'Caution', dot: '#FF9A4D' }, { id: 'info', label: 'Road', dot: '#9DB0FF' }, { id: 'ended', label: 'Ended', dot: '#A3B1B8' }];
+class Component extends DCLogic {
+  constructor(...a) { super(...a); this.state = { show: { critical: true, caution: true, info: true, ended: false } }; }
+  renderVals() {
+    const show = this.state.show;
+    return { show, chips: CH.map(c => ({ label: c.label, dot: c.dot, pressed: show[c.id] ? 'true' : 'false',
+      bd: show[c.id] ? '#35C6CE' : '#22303A', fg: show[c.id] ? '#E9F1F2' : '#93A3AB',
+      toggle: () => this.setState(s => ({ show: { ...s.show, [c.id]: !s.show[c.id] } })) })) };
+  }
+}
+</script>
+</body>
+</html>

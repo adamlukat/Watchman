@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watchman Photo Review</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Michroma&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0F12}
+a{color:#35C6CE}a:hover{color:#7FD3EA}
+.eb{font-family:Michroma,sans-serif;font-size:10px;line-height:14px;letter-spacing:.16em;text-transform:uppercase;color:#93A3AB;margin:0}
+button:focus-visible,a:focus-visible{outline:2px solid #35C6CE;outline-offset:2px}
+</style>
+</helmet>
+<div style="font-family:Manrope,Arial,sans-serif;color:#E9F1F2;background:#0A0F12;min-height:100vh;display:flex;flex-direction:column">
+
+<header style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;padding:14px 24px;border-bottom:1px solid #22303A;background:#121A1F">
+<div style="display:flex;align-items:center;gap:12px">
+<svg width="34" height="18" viewBox="0 0 40 22" aria-hidden="true"><circle cx="10" cy="11" r="7.5" fill="none" stroke="#35C6CE" stroke-width="5"></circle><circle cx="30" cy="11" r="7.5" fill="none" stroke="#35C6CE" stroke-width="5"></circle><rect x="16" y="8" width="8" height="6" rx="2" fill="#35C6CE"></rect></svg>
+<span style="font-family:Michroma,sans-serif;font-size:14px;letter-spacing:.13em">WATCHMAN</span>
+<span style="font-size:14px;font-weight:700;color:#93A3AB;border-left:1px solid #22303A;padding-left:12px">Command center</span>
+</div>
+<nav aria-label="Console" style="display:flex;flex-wrap:wrap;gap:4px">
+<a href="CommandCenter.dc.html" style="text-decoration:none;color:#93A3AB;font-size:13px;font-weight:700;padding:8px 12px">Verification queue</a>
+<a href="#p" style="text-decoration:none;color:#061316;background:#35C6CE;font-size:13px;font-weight:800;padding:8px 12px;border-radius:10px">Photo review</a>
+<a href="CommandCenter.dc.html" style="text-decoration:none;color:#93A3AB;font-size:13px;font-weight:700;padding:8px 12px">Live map</a>
+<a href="Enforcement.dc.html" style="text-decoration:none;color:#93A3AB;font-size:13px;font-weight:700;padding:8px 12px">Traffic enforcement</a>
+</nav>
+<div style="margin-left:auto;display:flex;align-items:center;gap:12px;font-size:12px;color:#93A3AB"><span style="background:#0D3A40;color:#E9F1F2;font-weight:700;padding:5px 9px;border-radius:4px">Sample data</span><span>Photos are seen only by reviewers until published</span></div>
+</header>
+
+<main id="p" style="flex:1;display:flex;flex-wrap:wrap;align-items:stretch">
+<section aria-label="Photo queue" style="flex:1 1 300px;min-width:0;border-right:1px solid #22303A;display:flex;flex-direction:column">
+<div style="padding:16px 18px 10px;display:flex;align-items:center;justify-content:space-between"><h2 style="margin:0;font-size:16px">Live photos</h2><span style="font-size:12px;color:#93A3AB">{{nWaiting}} waiting</span></div>
+<sc-for list="{{list}}" as="q" hint-placeholder-count="4">
+<button type="button" onClick="{{q.pick}}" style="display:flex;gap:12px;text-align:left;width:100%;padding:12px 18px;border:0;border-top:1px solid #22303A;background:{{q.bg}};box-shadow:{{q.edge}};color:#E9F1F2;cursor:pointer;font:inherit;align-items:center">
+<span style="flex:none;width:56px;height:56px;border-radius:8px;background:linear-gradient(#16222A 0 45%,#1A2228 45%);position:relative;overflow:hidden"><span style="position:absolute;left:12px;right:12px;top:24px;height:8px;background:{{q.accent}};border-radius:2px"></span></span>
+<span style="display:flex;flex-direction:column;gap:3px;min-width:0;flex:1">
+<b style="font-size:14px">{{q.title}}</b>
+<span style="font-size:12px;color:#93A3AB">{{q.where}} · {{q.time}}</span>
+<span style="display:flex;gap:6px;margin-top:2px"><span style="font-size:11px;font-weight:800;padding:2px 6px;border-radius:4px;background:{{q.stBg}};color:{{q.stFg}}">{{q.status}}</span></span>
+</span>
+</button>
+</sc-for>
+</section>
+
+<section aria-label="Photo checks" style="flex:999 1 620px;min-width:0;padding:20px 24px;display:flex;flex-wrap:wrap;gap:20px;align-content:flex-start">
+<div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:12px">
+<div><p class="eb">Live photo · {{sel.where}}</p><h2 style="margin:6px 0 2px;font-size:24px">{{sel.title}}</h2><p style="margin:0;font-size:13px;color:#93A3AB">{{sel.meta}}</p></div>
+<div role="img" aria-label="{{sel.alt}}" style="position:relative;width:100%;aspect-ratio:4 / 3;border-radius:18px;overflow:hidden;background:linear-gradient(#0B1418 0%,#16222A 46%,#0E1519 100%)">
+<div style="position:absolute;left:-15%;right:-15%;bottom:0;height:58%;background:#1A2228;clip-path:polygon(44% 0,56% 0,100% 100%,0 100%)"></div>
+<div style="position:absolute;left:31%;width:38%;top:52%;height:5%;background:{{sel.accent}};border-radius:3px"></div>
+<div style="position:absolute;left:39%;top:74%;width:22%;height:11%;border-radius:10px 10px 4px 4px;background:#0A0F12"></div>
+<sc-for list="{{sel.blurs}}" as="b" hint-placeholder-count="2">
+<div style="position:absolute;left:{{b.x}}%;top:{{b.y}}%;width:{{b.w}}%;height:{{b.h}}%;border-radius:8px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);background:rgba(147,163,171,.3);border:1px dashed #E9F1F2"></div>
+</sc-for>
+<span style="position:absolute;left:12px;bottom:12px;background:rgba(10,15,18,.8);border-radius:8px;padding:6px 10px;font-size:11px;font-weight:700">{{sel.stamp}}</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<button type="button" onClick="{{publish}}" style="min-height:46px;padding:0 18px;border:0;border-radius:10px;background:#35C6CE;color:#061316;font:inherit;font-weight:800;font-size:14px;cursor:pointer">Publish as Suspected, with photo</button>
+<button type="button" onClick="{{noPhoto}}" style="min-height:46px;padding:0 16px;border:1px solid #22303A;border-radius:10px;background:#121A1F;color:#E9F1F2;font:inherit;font-weight:700;font-size:14px;cursor:pointer">Publish report, hold photo</button>
+<button type="button" onClick="{{reject}}" style="min-height:46px;padding:0 16px;border:1px solid #5A2426;border-radius:10px;background:#121A1F;color:#FF6B6B;font:inherit;font-weight:700;font-size:14px;cursor:pointer">Reject</button>
+</div>
+</div>
+
+<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:14px">
+<div style="background:#121A1F;border:1px solid #22303A;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px">
+<p class="eb">Checks</p>
+<sc-for list="{{sel.checks}}" as="c" hint-placeholder-count="6">
+<div style="display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:19px">
+<span style="flex:none;width:20px;height:20px;border-radius:50%;background:{{c.bg}};color:#061316;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900">{{c.icon}}</span>
+<span><b>{{c.name}}</b> <span style="color:#93A3AB">{{c.detail}}</span></span>
+</div>
+</sc-for>
+</div>
+<div style="background:#121A1F;border:1px solid #22303A;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px">
+<p class="eb">What travellers will see</p>
+<div style="background:#0A0F12;border:1px solid #22303A;border-radius:10px;padding:12px;display:flex;gap:10px;align-items:flex-start">
+<span style="flex:none;width:44px;height:44px;border-radius:8px;background:linear-gradient(#16222A 0 45%,#1A2228 45%);position:relative;overflow:hidden"><span style="position:absolute;left:9px;right:9px;top:19px;height:6px;background:{{sel.accent}};border-radius:2px"></span></span>
+<div><p style="margin:0;font-size:11px;font-weight:800;color:#FF9A4D;letter-spacing:.04em">SUSPECTED · PHOTO CHECKED</p><p style="margin:2px 0 0;font-size:14px;font-weight:800">{{sel.title}}</p><p style="margin:2px 0 0;font-size:12px;color:#93A3AB">{{sel.where}} · just now</p></div>
+</div>
+<p style="margin:0;font-size:12px;line-height:17px;color:#93A3AB">The reporter is never named. Faces and plates stay blurred in every copy.</p>
+</div>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":720}}'>
+const P = '\u2713', W = '!', F = '\u00D7';
+const CK = { ok: ['#35C6CE', P], warn: ['#FF9A4D', W], bad: ['#FF6B6B', F] };
+const PH = [
+  { id: 1, title: 'Suspicious roadblock', where: 'Abuja–Kaduna road, km 41', time: '18:52', accent: 'repeating-linear-gradient(45deg,#FF9A4D 0 10px,#E9F1F2 10px 20px)', st: 'waiting',
+    meta: 'Captured 18:52:07 · sent 33 s later · trusted reporter (94%)', stamp: 'Captured live 18:52:07 · km 41', alt: 'Night road with a striped barrier across it; one person and one plate blurred',
+    blurs: [{ x: 18, y: 36, w: 12, h: 22 }, { x: 45, y: 78, w: 11, h: 5 }],
+    checks: [['ok', 'Taken in the Watchman camera.', 'No gallery upload, no edits.'], ['ok', 'Time matches.', 'Captured 33 s before the report was sent.'], ['ok', 'Place matches.', 'Phone was 140 m from the reported spot.'], ['ok', 'Real scene.', 'No sign of a photo of a screen.'], ['ok', 'Blurred automatically.', '1 face, 1 number plate.'], ['ok', 'Safe to show.', 'No injured people, no graphic content.']] },
+  { id: 2, title: 'Vehicles turning back', where: 'Kaduna–Kano road, km 44', time: '18:47', accent: '#FF6B6B', st: 'waiting',
+    meta: 'Captured 18:46:51 · sent 2 min later · new reporter', stamp: 'Captured live 18:46:51 · km 44', alt: 'Dark road with tail lights of vehicles turning',
+    blurs: [{ x: 40, y: 76, w: 10, h: 5 }],
+    checks: [['ok', 'Taken in the Watchman camera.', ''], ['ok', 'Time matches.', ''], ['ok', 'Place matches.', 'Within 300 m.'], ['warn', 'Hard to read.', 'Very dark image. Reviewer judgement needed.'], ['ok', 'Blurred automatically.', '1 number plate.'], ['ok', 'Safe to show.', '']] },
+  { id: 3, title: 'Burnt vehicle blocking road', where: 'Abuja–Lokoja road, km 60', time: '18:31', accent: '#A3B1B8', st: 'waiting',
+    meta: 'Captured 18:30:12 · sent 9 min later (report later) · trusted reporter', stamp: 'Captured live 18:30:12 · km 60', alt: 'Road blocked by a dark burnt-out vehicle',
+    blurs: [{ x: 60, y: 40, w: 14, h: 24 }],
+    checks: [['ok', 'Taken in the Watchman camera.', ''], ['ok', 'Time matches.', 'Saved with "Report later".'], ['ok', 'Place matches.', ''], ['ok', 'Real scene.', ''], ['ok', 'Blurred automatically.', '1 face.'], ['bad', 'May show an injured person.', 'Do not publish the photo. Publish the report only.']] },
+  { id: 4, title: 'Armed men at checkpoint', where: 'Kaduna–Birnin Gwari road, km 18', time: '18:12', accent: '#FF9A4D', st: 'waiting',
+    meta: 'Captured 18:11:40 · sent 20 s later · account created today', stamp: 'Captured 18:11:40 · km 18', alt: 'Blurry image that appears to be a photo of another screen',
+    blurs: [],
+    checks: [['ok', 'Taken in the Watchman camera.', ''], ['ok', 'Time matches.', ''], ['warn', 'Place unclear.', 'Location jumped 40 km in 2 minutes before capture.'], ['bad', 'Photo of a screen.', 'Moiré pattern and screen edge detected.'], ['ok', 'Blurred automatically.', 'Nothing to blur.'], ['ok', 'Safe to show.', '']] }
+];
+const ST = { waiting: ['WAITING', '#1A2228', '#E9F1F2'], published: ['PUBLISHED · SUSPECTED', '#0D3A40', '#7FE3EA'], held: ['REPORT ONLY · PHOTO HELD', '#3A2312', '#FF9A4D'], rejected: ['REJECTED', '#3A1517', '#FF6B6B'] };
+class Component extends DCLogic {
+  constructor(...a) { super(...a); this.state = { sel: 1, st: {} }; }
+  stOf(p) { return this.state.st[p.id] || p.st; }
+  set(x) { this.setState(s => ({ st: { ...s.st, [s.sel]: x } })); }
+  renderVals() {
+    const p = PH.find(x => x.id === this.state.sel);
+    return {
+      nWaiting: PH.filter(x => this.stOf(x) === 'waiting').length,
+      list: PH.map(x => { const t = ST[this.stOf(x)], on = x.id === this.state.sel;
+        return { title: x.title, where: x.where, time: x.time, accent: x.accent, status: t[0], stBg: t[1], stFg: t[2],
+          bg: on ? '#121A1F' : '#0A0F12', edge: on ? 'inset 3px 0 0 #35C6CE' : 'none', pick: () => this.setState({ sel: x.id }) }; }),
+      sel: { title: p.title, where: p.where, meta: p.meta, stamp: p.stamp, alt: p.alt, accent: p.accent, blurs: p.blurs,
+        checks: p.checks.map(c => ({ bg: CK[c[0]][0], icon: CK[c[0]][1], name: c[1], detail: c[2] })) },
+      publish: () => this.set('published'), noPhoto: () => this.set('held'), reject: () => this.set('rejected')
+    };
+  }
+}
+</script>
+</body>
+</html>

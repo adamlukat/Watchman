@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watchman Fleet · Driver conduct</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Michroma&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0F12}
+a{color:#35C6CE}a:hover{color:#7FD3EA}
+.eb{font-family:Michroma,sans-serif;font-size:10px;line-height:14px;letter-spacing:.16em;text-transform:uppercase;color:#93A3AB;margin:0}
+.dt{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13px}
+.dt th{font-weight:700;color:#93A3AB;text-align:left;padding:10px 12px;border-bottom:1px solid #22303A;font-size:12px}
+.dt td{padding:0;border-bottom:1px solid #22303A}
+.dt tbody tr:last-child td{border-bottom:0}
+button:focus-visible,a:focus-visible{outline:2px solid #35C6CE;outline-offset:2px}
+</style>
+</helmet>
+<div style="font-family:Manrope,Arial,sans-serif;color:#E9F1F2;background:#0A0F12;min-height:100vh;display:flex;flex-wrap:wrap;align-items:stretch">
+
+<aside style="flex:1 1 220px;max-width:100%;background:#121A1F;border-right:1px solid #22303A;padding:20px 14px;display:flex;flex-direction:column;gap:22px;box-sizing:border-box">
+<div style="display:flex;align-items:center;gap:10px;padding:0 6px">
+<svg width="32" height="17" viewBox="0 0 40 22" aria-hidden="true"><circle cx="10" cy="11" r="7.5" fill="none" stroke="#35C6CE" stroke-width="5"></circle><circle cx="30" cy="11" r="7.5" fill="none" stroke="#35C6CE" stroke-width="5"></circle><rect x="16" y="8" width="8" height="6" rx="2" fill="#35C6CE"></rect></svg>
+<span style="font-family:Michroma,sans-serif;font-size:13px;letter-spacing:.13em">WATCHMAN</span>
+</div>
+<div style="background:#0A0F12;border:1px solid #22303A;border-radius:10px;padding:10px 12px"><p style="margin:0;font-size:13px;font-weight:800">Demo Logistics Ltd</p><p style="margin:2px 0 0;font-size:12px;color:#93A3AB">Fleet plan · 42 vehicles</p></div>
+<nav aria-label="Fleet" style="display:flex;flex-direction:column;gap:2px">
+<a href="FleetDashboard.dc.html" style="text-decoration:none;color:#93A3AB;font-size:14px;font-weight:700;padding:10px 12px">Overview</a>
+<a href="FleetDashboard.dc.html" style="text-decoration:none;color:#93A3AB;font-size:14px;font-weight:700;padding:10px 12px">Live map</a>
+<a href="FleetDashboard.dc.html" style="text-decoration:none;color:#93A3AB;font-size:14px;font-weight:700;padding:10px 12px">Trips and departures</a>
+<a href="#d" style="text-decoration:none;color:#E9F1F2;background:#0D3A40;font-size:14px;font-weight:800;padding:10px 12px;border-radius:10px">Driver conduct</a>
+<a href="FleetDashboard.dc.html" style="text-decoration:none;color:#93A3AB;font-size:14px;font-weight:700;padding:10px 12px">Alerts and SOS</a>
+<a href="FleetDashboard.dc.html" style="text-decoration:none;color:#93A3AB;font-size:14px;font-weight:700;padding:10px 12px">Incident reports</a>
+<a href="FleetDashboard.dc.html" style="text-decoration:none;color:#93A3AB;font-size:14px;font-weight:700;padding:10px 12px">Billing</a>
+</nav>
+<p style="margin:auto 0 0;font-size:12px;line-height:17px;color:#93A3AB;padding:0 6px">Drivers agree to trip monitoring in their employment contract. They can see their own record in the app.</p>
+</aside>
+
+<main id="d" style="flex:999 1 640px;min-width:0;padding:24px 28px;display:flex;flex-direction:column;gap:20px;box-sizing:border-box">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+<div><h1 style="margin:0;font-size:26px">Driver conduct</h1><p style="margin:4px 0 0;font-size:13px;color:#93A3AB">Red lights, driving against traffic and speeding · last 30 days</p></div>
+<span style="background:#0D3A40;font-size:12px;font-weight:700;padding:5px 9px;border-radius:4px">Sample data</span>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">
+<div style="background:#121A1F;border:1px solid #22303A;border-radius:10px;padding:14px 16px"><p class="eb">Violations</p><p style="margin:6px 0 0;font-size:28px;font-weight:700">{{nViol}}</p></div>
+<div style="background:#121A1F;border:1px solid #22303A;border-radius:10px;padding:14px 16px"><p class="eb">Fines if ticketed</p><p style="margin:6px 0 0;font-size:28px;font-weight:700">{{fineAll}}</p></div>
+<div style="background:#3A2312;border:1px solid #5A3A20;border-radius:10px;padding:14px 16px"><p class="eb" style="color:#FFD3B0">Drivers at 10+ points</p><p style="margin:6px 0 0;font-size:28px;font-weight:700;color:#FF9A4D">{{nHigh}}</p></div>
+<div style="background:#121A1F;border:1px solid #22303A;border-radius:10px;padding:14px 16px"><p class="eb">Fleet conduct score</p><p style="margin:6px 0 0;font-size:28px;font-weight:700">{{avgScore}}</p></div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+<div style="flex:999 1 560px;min-width:0;background:#121A1F;border:1px solid #22303A;border-radius:18px;padding:8px 8px 4px">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px 6px;flex-wrap:wrap;gap:6px"><h2 style="margin:0;font-size:16px">Drivers</h2><span style="font-size:12px;color:#93A3AB">Select a driver to see each violation</span></div>
+<div style="overflow-x:auto">
+<table class="dt" style="width:100%;min-width:640px">
+<thead><tr><th scope="col" style="width:24%">Driver</th><th scope="col" style="width:11%">Red lights</th><th scope="col" style="width:13%">Against traffic</th><th scope="col" style="width:11%">Speeding</th><th scope="col" style="width:11%">Points</th><th scope="col" style="width:16%">Fines if ticketed</th><th scope="col" style="width:14%">Score</th></tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<tr style="background:{{r.bg}}">
+<td><button type="button" onClick="{{r.pick}}" style="width:100%;text-align:left;background:none;border:0;color:#E9F1F2;font:inherit;padding:11px 12px;cursor:pointer;box-shadow:{{r.edge}}"><b style="display:block;font-size:14px">{{r.name}}</b><span style="font-size:12px;color:#93A3AB">{{r.veh}}</span></button></td>
+<td><div style="padding:12px;font-variant-numeric:tabular-nums">{{r.red}}</div></td>
+<td><div style="padding:12px;font-variant-numeric:tabular-nums">{{r.route}}</div></td>
+<td><div style="padding:12px;font-variant-numeric:tabular-nums">{{r.speed}}</div></td>
+<td><div style="padding:12px;font-weight:800;color:{{r.ptCol}};font-variant-numeric:tabular-nums">{{r.points}}</div></td>
+<td><div style="padding:12px;font-variant-numeric:tabular-nums">{{r.fine}}</div></td>
+<td><div style="padding:12px"><span style="font-size:12px;font-weight:800;padding:3px 8px;border-radius:4px;background:{{r.scBg}};color:{{r.scFg}}">{{r.score}}</span></div></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</div>
+
+<div style="flex:1 1 320px;min-width:0;background:#121A1F;border:1px solid #22303A;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px">
+<div><p class="eb">Driver record</p><h2 style="margin:6px 0 2px;font-size:20px">{{sel.name}}</h2><p style="margin:0;font-size:13px;color:#93A3AB">{{sel.veh}} · {{sel.points}} penalty points · {{sel.fine}} if ticketed</p></div>
+<sc-if value="{{sel.warn}}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:13px;line-height:19px;background:#3A2312;color:#FFD3B0;border-radius:10px;padding:10px 12px"><b style="color:#FF9A4D">10 points or more.</b> At this level FRSC issues a warning notice to the driver. Consider retraining.</p></sc-if>
+<div style="display:flex;flex-direction:column">
+<sc-for list="{{sel.log}}" as="l" hint-placeholder-count="3">
+<div style="display:flex;gap:10px;padding:10px 0;border-top:1px solid #22303A">
+<span style="width:8px;height:8px;border-radius:50%;background:{{l.col}};margin-top:6px;flex:none"></span>
+<div style="flex:1;min-width:0"><p style="margin:0;font-size:14px;font-weight:700">{{l.what}}</p><p style="margin:2px 0 0;font-size:12px;color:#93A3AB">{{l.where}}</p></div>
+<div style="text-align:right"><p style="margin:0;font-size:14px;font-weight:800">{{l.fine}}</p><p style="margin:2px 0 0;font-size:11px;color:#93A3AB">{{l.pts}}</p></div>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<button type="button" onClick="{{warnDriver}}" style="min-height:42px;padding:0 14px;border:0;border-radius:10px;background:#35C6CE;color:#061316;font:inherit;font-weight:800;font-size:13px;cursor:pointer">{{warnLabel}}</button>
+<button type="button" style="min-height:42px;padding:0 14px;border:1px solid #22303A;border-radius:10px;background:#0A0F12;color:#E9F1F2;font:inherit;font-weight:700;font-size:13px;cursor:pointer">Book retraining</button>
+</div>
+<p style="margin:0;font-size:12px;line-height:17px;color:#93A3AB">Fines use the FRSC national schedule for highways. They show what a ticket would cost. Only an agency can issue one.</p>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+const R = { red: [2000, 2, 'Ran a red light', '#FF9A4D'], route: [5000, 5, 'Drove against traffic', '#FF6B6B'], speed: [5000, 5, 'Speeding', '#9DB0FF'] };
+const D = [
+  { id: 1, name: 'Yusuf Bello', veh: 'KD-114 · bus', log: [['speed', 'Abuja–Kaduna Expressway, km 52 · 17 Dec'], ['route', 'Kaduna–Kano road, km 12 · 11 Dec'], ['speed', 'Abuja–Kaduna Expressway, km 88 · 6 Dec'], ['red', 'Kawo junction, Kaduna · 2 Dec']] },
+  { id: 2, name: 'Chinedu Okafor', veh: 'AB-207 · bus', log: [['red', 'Shehu Shagari Way, Abuja · 15 Dec'], ['red', 'Area 1 junction, Abuja · 3 Dec']] },
+  { id: 3, name: 'Aminu Sani', veh: 'KN-031 · truck', log: [['speed', 'Kaduna–Kano road, km 140 · 14 Dec']] },
+  { id: 4, name: 'Tunde Adeyemi', veh: 'LK-015 · truck', log: [] },
+  { id: 5, name: 'Ibrahim Musa', veh: 'BG-002 · truck', log: [['route', 'Kaduna–Birnin Gwari road · 9 Dec'], ['red', 'Kaduna bypass · 1 Dec']] },
+  { id: 6, name: 'Emeka Obi', veh: 'KD-090 · van', log: [['red', 'Barnawa junction, Kaduna · 12 Dec']] }
+];
+const naira = n => '\u20A6' + n.toLocaleString('en-NG');
+const calc = d => {
+  const c = { red: 0, route: 0, speed: 0 }; let fine = 0, pts = 0;
+  d.log.forEach(l => { c[l[0]]++; fine += R[l[0]][0]; pts += R[l[0]][1]; });
+  return { c, fine, pts, score: Math.max(0, 100 - pts * 4) };
+};
+class Component extends DCLogic {
+  constructor(...a) { super(...a); this.state = { sel: 1, warned: {} }; }
+  renderVals() {
+    const sel = this.state.sel;
+    const rows = D.map(d => { const k = calc(d), on = d.id === sel;
+      return { name: d.name, veh: d.veh, red: k.c.red, route: k.c.route, speed: k.c.speed, points: k.pts, fine: naira(k.fine), score: k.score,
+        ptCol: k.pts >= 10 ? '#FF9A4D' : '#E9F1F2', scBg: k.score < 70 ? '#3A1517' : k.score < 90 ? '#3A2312' : '#0D3A40', scFg: k.score < 70 ? '#FF6B6B' : k.score < 90 ? '#FF9A4D' : '#7FE3EA',
+        bg: on ? '#0D3A40' : 'transparent', edge: on ? 'inset 3px 0 0 #35C6CE' : 'none', pick: () => this.setState({ sel: d.id }) }; });
+    const d = D.find(x => x.id === sel), k = calc(d);
+    const all = D.map(calc);
+    return {
+      rows,
+      nViol: D.reduce((n, x) => n + x.log.length, 0), fineAll: naira(all.reduce((n, x) => n + x.fine, 0)),
+      nHigh: all.filter(x => x.pts >= 10).length, avgScore: Math.round(all.reduce((n, x) => n + x.score, 0) / all.length),
+      sel: { name: d.name, veh: d.veh, points: k.pts, fine: naira(k.fine), warn: k.pts >= 10,
+        log: d.log.length ? d.log.map(l => ({ what: R[l[0]][2], where: l[1], fine: naira(R[l[0]][0]), pts: R[l[0]][1] + ' points', col: R[l[0]][3] }))
+          : [{ what: 'No violations', where: 'Last 30 days', fine: '\u20A60', pts: '0 points', col: '#35C6CE' }] },
+      warnLabel: this.state.warned[sel] ? 'Warning sent' : 'Send a written warning',
+      warnDriver: () => this.setState(s => ({ warned: { ...s.warned, [sel]: true } }))
+    };
+  }
+}
+</script>
+</body>
+</html>
